@@ -32,7 +32,7 @@ render_header('Beranda Pembuka', '', false);
           Kenali minat-bakatmu, jelajahi 24 profesi dan 16 jurusan, susun rencana karier, lalu diskusikan bersama Guru BK.
         </p>
         <div class="row" style="margin-top:4px">
-          <a href="<?= e(base_url('pages/consent.php')) ?>" class="btn btn-sun">Mulai Sekarang</a>
+          <a href="<?= e(base_url('pages/login.php?tab=daftar')) ?>" class="btn btn-sun">Mulai Sekarang</a>
           <a href="<?= e(base_url('pages/login.php')) ?>" class="btn">Masuk Akun / Guru BK</a>
         </div>
       </div>
@@ -46,26 +46,34 @@ render_header('Beranda Pembuka', '', false);
     </div>
   </div>
 
-  <div class="feature-tiles">
-    <div class="feature-tile c-green">
+  <div class="feature-grid">
+    <div class="feature-card c-green">
       <span class="feature-badge"><?= icon_svg('clipboard', 26) ?></span>
-      <h3>Materi & Tes Minat Holland</h3>
-      <p>Materi pengantar Super, Holland RIASEC, & SCCT lengkap dengan referensi ilmiah sebelum tes dimulai.</p>
+      <div class="feature-card-body">
+        <h3>Materi & Tes Minat Holland</h3>
+        <p>Materi pengantar Super, Holland RIASEC, & SCCT lengkap dengan referensi ilmiah sebelum tes dimulai.</p>
+      </div>
     </div>
-    <div class="feature-tile c-blue">
+    <div class="feature-card c-blue">
       <span class="feature-badge"><?= icon_svg('briefcase', 26) ?></span>
-      <h3>Eksplorasi 24 Profesi</h3>
-      <p>Kenali tugas harian, keterampilan, jalur pendidikan, dan prospek kerja serta bandingkan 2 profesi.</p>
+      <div class="feature-card-body">
+        <h3>Eksplorasi 24 Profesi</h3>
+        <p>Kenali tugas harian, keterampilan, jalur pendidikan, dan prospek kerja serta bandingkan 2 profesi.</p>
+      </div>
     </div>
-    <div class="feature-tile c-purple">
+    <div class="feature-card c-purple">
       <span class="feature-badge"><?= icon_svg('cap', 26) ?></span>
-      <h3>Rekomendasi 16 Jurusan</h3>
-      <p>Rekomendasi bidang studi termasuk BKPI yang tersusun otomatis sesuai profil minatmu.</p>
+      <div class="feature-card-body">
+        <h3>Rekomendasi 16 Jurusan</h3>
+        <p>Rekomendasi bidang studi termasuk BKPI yang tersusun otomatis sesuai profil minatmu.</p>
+      </div>
     </div>
-    <div class="feature-tile c-orange">
+    <div class="feature-card c-orange">
       <span class="feature-badge"><?= icon_svg('calendar', 26) ?></span>
-      <h3>Perencanaan & Rapor PDF</h3>
-      <p>Susun langkah konkret, penguatan nilai keislaman, konsultasi Guru BK, dan cetak Rapor Karier Terpadu.</p>
+      <div class="feature-card-body">
+        <h3>Perencanaan & Rapor PDF</h3>
+        <p>Susun langkah konkret, penguatan nilai keislaman, konsultasi Guru BK, dan cetak Rapor Karier Terpadu.</p>
+      </div>
     </div>
   </div>
 
@@ -73,7 +81,7 @@ render_header('Beranda Pembuka', '', false);
     <h2>Petunjuk Penggunaan NEXTU</h2>
     <p class="small muted">Mengacu pada Modul Bimbingan Karier NEXTU (Bab I.A):</p>
     <ol>
-      <li>Baca lembar persetujuan informasi (Informed Consent) dan materi pengantar sebelum mengerjakan tes.</li>
+      <li>Baca persetujuan informasi (Informed Consent) saat mendaftar dan pelajari materi pengantar sebelum mengerjakan tes.</li>
       <li>Jawab skrining, tes minat, dan refleksi sesuai keadaan dirimu sendiri. Tidak ada jawaban benar atau salah.</li>
       <li>Gunakan hasil tes sebagai bahan awal eksplorasi, bukan diagnosis psikologis atau label tetap.</li>
       <li>Bandingkan minimal dua profesi atau jurusan dengan mempertimbangkan minat, kemampuan, syarat masuk, biaya, lokasi, dan dukungan keluarga.</li>
