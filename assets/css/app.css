@@ -456,8 +456,9 @@ button, input, select, textarea {
 
   .sidebar {
     position: sticky;
-    top: 0;
     inset: auto;
+    top: 0;
+    align-self: flex-start;
     z-index: 20;
     width: var(--sidebar-w);
     flex-shrink: 0;
