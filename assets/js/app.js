@@ -122,6 +122,23 @@
       return;
     }
 
+    const pwBtn = e.target.closest('[data-toggle-password]');
+    if (pwBtn) {
+      const inp = document.getElementById(pwBtn.dataset.togglePassword);
+      if (inp) {
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        pwBtn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Lihat kata sandi');
+        const eyeOn = pwBtn.querySelector('[data-eye-show]');
+        const eyeOff = pwBtn.querySelector('[data-eye-hide]');
+        if (eyeOn && eyeOff) {
+          eyeOn.style.display = show ? 'none' : 'inline-flex';
+          eyeOff.style.display = show ? 'inline-flex' : 'none';
+        }
+      }
+      return;
+    }
+
     const openSheet = e.target.closest('[data-sheet-open]');
     if (openSheet) {
       const sh = document.getElementById('mobile-menu-sheet');

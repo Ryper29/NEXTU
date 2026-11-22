@@ -1272,8 +1272,45 @@ textarea.input {
 
 .input:user-invalid + .field-error,
 .input.is-invalid + .field-error,
+.password-wrap:has(.input:user-invalid, .input.is-invalid) + .field-error,
 .checkbox-row.is-invalid + .field-error {
   display: block;
+}
+
+.auth-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrap .input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--text);
+  background: var(--surface-subtle);
 }
 
 .card-invalid {
