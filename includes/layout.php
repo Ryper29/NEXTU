@@ -179,12 +179,17 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
     </header>
 
     <main class="container">
-      <?php if ($flash): ?>
-        <div class="alert alert-<?= e($flash['type']) ?>" role="status">
-          <?= e($flash['message']) ?>
-        </div>
-      <?php endif; ?>
     <?php
+    if ($flash):
+    ?>
+      <div class="toast-stack" id="toast-stack" aria-live="polite">
+        <div class="toast-item toast-<?= e($flash['type']) ?>" role="status" data-auto-dismiss="4000">
+          <div class="toast-body"><?= e($flash['message']) ?></div>
+          <button type="button" class="toast-close" data-toast-close aria-label="Tutup notifikasi"><?= icon_svg('close', 16) ?></button>
+        </div>
+      </div>
+    <?php
+    endif;
 }
 
 /**

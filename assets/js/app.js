@@ -59,6 +59,49 @@
     }
   }
 
+  function dismissToast(el) {
+    if (!el || el.classList.contains('closing')) return;
+    el.classList.add('closing');
+    setTimeout(() => {
+      const stack = el.parentElement;
+      el.remove();
+      if (stack && !stack.children.length) stack.remove();
+    }, 240);
+  }
+
+  function initToast(el) {
+    const ms = parseInt(el.dataset.autoDismiss || '4000', 10);
+    if (!ms || ms < 500) return;
+    let timer = setTimeout(() => dismissToast(el), ms);
+    el.addEventListener('mouseenter', () => clearTimeout(timer));
+    el.addEventListener('mouseleave', () => { timer = setTimeout(() => dismissToast(el), 2200); });
+  }
+
+  function showToast(message, type = 'error') {
+    let stack = document.getElementById('toast-stack');
+    if (!stack) {
+      stack = document.createElement('div');
+      stack.id = 'toast-stack';
+      stack.className = 'toast-stack';
+      stack.setAttribute('aria-live', 'polite');
+      document.body.appendChild(stack);
+    }
+    const item = document.createElement('div');
+    item.className = 'toast-item toast-' + type;
+    item.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    item.dataset.autoDismiss = '4000';
+    item.innerHTML =
+      '<div class="toast-body"></div>' +
+      '<button type="button" class="toast-close" data-toast-close aria-label="Tutup notifikasi">' +
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+      '</button>';
+    item.querySelector('.toast-body').textContent = message;
+    stack.appendChild(item);
+    initToast(item);
+  }
+
+  document.querySelectorAll('.toast-item').forEach(initToast);
+
   function closeSheet() {
     const sh = document.getElementById('mobile-menu-sheet');
     const bd = document.getElementById('sheet-backdrop');
@@ -73,6 +116,12 @@
   }
 
   document.addEventListener('click', (e) => {
+    const closeToastBtn = e.target.closest('[data-toast-close]');
+    if (closeToastBtn) {
+      dismissToast(closeToastBtn.closest('.toast-item'));
+      return;
+    }
+
     const openSheet = e.target.closest('[data-sheet-open]');
     if (openSheet) {
       const sh = document.getElementById('mobile-menu-sheet');
@@ -226,4 +275,78 @@
       });
     });
   }
+
+  // Validasi form Bahasa Indonesia tanpa popup bawaan browser ("Please fill out this field")
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!form || form.tagName !== 'FORM' || !form.hasAttribute('novalidate')) return;
+
+    let firstBad = null;
+    let missingRadioGroups = 0;
+    const checkedRadioNames = new Set();
+
+    form.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+    form.querySelectorAll('.card-invalid').forEach((el) => el.classList.remove('card-invalid'));
+
+    for (const el of form.elements) {
+      if (!el.matches || !el.matches('input, select, textarea') || el.disabled) continue;
+
+      if (el.type === 'radio') {
+        if (!el.required || checkedRadioNames.has(el.name)) continue;
+        checkedRadioNames.add(el.name);
+        const group = form.querySelectorAll('input[type="radio"][name="' + CSS.escape(el.name) + '"]');
+        const anyChecked = Array.from(group).some((r) => r.checked);
+        if (!anyChecked) {
+          missingRadioGroups++;
+          const card = el.closest('.card') || el.closest('[role="radiogroup"]');
+          if (card) card.classList.add('card-invalid');
+          if (!firstBad) firstBad = card || el;
+        }
+        continue;
+      }
+
+      if (!el.checkValidity()) {
+        if (el.type === 'checkbox') {
+          const wrap = el.closest('.checkbox-row');
+          if (wrap) wrap.classList.add('is-invalid');
+        } else {
+          el.classList.add('is-invalid');
+        }
+        if (!firstBad) firstBad = el;
+      }
+    }
+
+    if (firstBad) {
+      e.preventDefault();
+      if (typeof firstBad.focus === 'function' && firstBad.matches('input, select, textarea')) {
+        firstBad.focus({ preventScroll: false });
+      }
+      firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (missingRadioGroups > 0) {
+        showToast('Masih ada ' + missingRadioGroups + ' pernyataan yang belum dipilih. Lengkapi yang bertanda merah ya.', 'error');
+      }
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (!el || !el.classList) return;
+    if (el.classList.contains('is-invalid') && el.checkValidity()) {
+      el.classList.remove('is-invalid');
+    }
+  });
+
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (!el) return;
+    if (el.type === 'radio') {
+      const card = el.closest('.card-invalid');
+      if (card) card.classList.remove('card-invalid');
+    } else if (el.type === 'checkbox') {
+      const wrap = el.closest('.checkbox-row.is-invalid');
+      if (wrap && el.checked) wrap.classList.remove('is-invalid');
+    } else if (el.classList && el.classList.contains('is-invalid') && el.checkValidity()) {
+      el.classList.remove('is-invalid');
+    }
+  });
 })();
