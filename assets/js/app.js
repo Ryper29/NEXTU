@@ -60,6 +60,32 @@
   }
 
   document.addEventListener('click', (e) => {
+    const openDrawer = e.target.closest('[data-drawer-open]');
+    if (openDrawer) {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('drawer-backdrop');
+      if (sb && bd) {
+        sb.classList.add('open');
+        bd.hidden = false;
+        openDrawer.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      return;
+    }
+
+    if (e.target.closest('[data-drawer-close]') || e.target.id === 'drawer-backdrop') {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('drawer-backdrop');
+      const btn = document.querySelector('[data-drawer-open]');
+      if (sb && bd) {
+        sb.classList.remove('open');
+        bd.hidden = true;
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+      return;
+    }
+
     const tBtn = e.target.closest('[data-theme-toggle]');
     if (tBtn) {
       toggleScheme();
@@ -127,6 +153,20 @@
         else localStorage.setItem(STORAGE_KEY, val);
       } catch (err) {}
       applyScheme(val === 'system' ? null : val);
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('drawer-backdrop');
+      const btn = document.querySelector('[data-drawer-open]');
+      if (sb && sb.classList.contains('open')) {
+        sb.classList.remove('open');
+        if (bd) bd.hidden = true;
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
     }
   });
 

@@ -28,6 +28,8 @@ function icon_svg(string $name, int $size = 20): string
         'star'      => '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
         'shield'    => '<path d="M12 3l8 3.5V12c0 5-3.4 8-8 9.5C7.4 20 4 17 4 12V6.5z"/>',
         'arrow'     => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+        'menu'      => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+        'close'     => '<path d="M6 6l12 12M18 6L6 18"/>',
     ];
     $d = $paths[$name] ?? '';
     return '<svg viewBox="0 0 24 24" width="' . $size . '" height="' . $size . '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $d . '</svg>';
@@ -107,11 +109,17 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
 <body>
 <div class="app-shell<?= $hasNav ? '' : ' no-nav' ?>">
   <?php if ($hasNav): ?>
-    <aside class="sidebar" aria-label="Navigasi utama">
-      <a class="topbar-brand" href="<?= e(base_url($isBk ? 'bk/dashboard.php' : 'pages/home.php')) ?>">
-        <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="36" height="36">
-        <span>NEXTU</span>
-      </a>
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="sidebar" id="app-sidebar" aria-label="Navigasi utama">
+      <div class="sidebar-head">
+        <a class="topbar-brand" href="<?= e(base_url($isBk ? 'bk/dashboard.php' : 'pages/home.php')) ?>">
+          <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="36" height="36">
+          <span>NEXTU</span>
+        </a>
+        <button type="button" class="icon-btn drawer-close" data-drawer-close aria-label="Tutup menu">
+          <?= icon_svg('close', 19) ?>
+        </button>
+      </div>
 
       <nav class="sidebar-nav">
         <?php if ($isBk): ?>
@@ -155,10 +163,17 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
     <div id="offline-banner" class="offline-banner" role="status" aria-live="polite"></div>
 
     <header class="topbar">
-      <a class="topbar-brand<?= $hasNav ? ' mobile-only-brand' : '' ?>" href="<?= e(base_url($user ? ($isBk ? 'bk/dashboard.php' : 'pages/home.php') : 'index.php')) ?>">
-        <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="34" height="34">
-        <span>NEXTU</span>
-      </a>
+      <div class="topbar-left">
+        <?php if ($hasNav): ?>
+          <button type="button" class="icon-btn mobile-menu-btn" data-drawer-open aria-label="Buka menu navigasi" aria-controls="app-sidebar" aria-expanded="false">
+            <?= icon_svg('menu', 20) ?>
+          </button>
+        <?php endif; ?>
+        <a class="topbar-brand<?= $hasNav ? ' mobile-only-brand' : '' ?>" href="<?= e(base_url($user ? ($isBk ? 'bk/dashboard.php' : 'pages/home.php') : 'index.php')) ?>">
+          <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="34" height="34">
+          <span>NEXTU</span>
+        </a>
+      </div>
       <?php if ($hasNav): ?>
         <div class="topbar-context">
           <?php if ($isBk): ?>
