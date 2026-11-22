@@ -1,5 +1,5 @@
 /* Service Worker NEXTU - Solusi Luring (Offline-First, termasuk Font Lokal) */
-const CACHE_NAME = 'nextu-cache-v5';
+const CACHE_NAME = 'nextu-cache-v6';
 const CORE_ASSETS = [
   './',
   './index.php',

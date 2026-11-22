@@ -1412,6 +1412,87 @@ textarea.input {
   flex: 1;
 }
 
+/* Lembar Kerja Luring Responsif (bebas overflow di HP & rapi saat cetak A4) */
+.worksheet-meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .worksheet-meta {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+.fill-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.inline-fill {
+  flex: 1;
+  min-width: 60px;
+  border-bottom: 1.5px dashed var(--border-strong);
+  height: 1.1em;
+}
+
+.write-line {
+  display: block;
+  width: 100%;
+  height: 28px;
+  border-bottom: 1.5px dashed var(--border-strong);
+}
+
+.worksheet-list li {
+  margin-bottom: 12px;
+}
+
+.table-worksheet th {
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.table-skrining .col-no {
+  width: 30px;
+  padding-inline: 6px;
+  text-align: center;
+}
+
+.table-skrining .col-opt {
+  width: 34px;
+  padding-inline: 4px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.check-box {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 2px solid var(--border-strong);
+}
+
+.table-compare td.write-cell {
+  height: 40px;
+  border-left: 1px solid var(--border);
+}
+
+.table-compare td.write-cell.tall {
+  height: 64px;
+}
+
+@media (max-width: 520px) {
+  .table-worksheet th,
+  .table-worksheet td {
+    padding: 8px 6px;
+    font-size: 0.86rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

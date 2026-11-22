@@ -18,6 +18,7 @@
   }
 
   .sidebar,
+  .drawer-backdrop,
   .topbar,
   .bottom-nav,
   .offline-banner,
@@ -58,6 +59,15 @@
     background: #1E293B !important;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
+  }
+
+  .write-line,
+  .inline-fill {
+    border-bottom: 1px solid #475569 !important;
+  }
+
+  .check-box {
+    border: 1.5px solid #334155 !important;
   }
 
   a[href]::after {
