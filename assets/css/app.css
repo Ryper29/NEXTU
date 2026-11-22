@@ -279,6 +279,7 @@ button, input, select, textarea {
 }
 
 .topbar-brand {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -291,7 +292,21 @@ button, input, select, textarea {
 }
 .topbar-brand:hover { text-decoration: none; }
 
+.topbar-title {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .topbar-actions {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -421,6 +436,10 @@ button, input, select, textarea {
 
   .topbar .mobile-only-brand {
     display: none;
+  }
+
+  .topbar-title {
+    display: block;
   }
 
   .container {

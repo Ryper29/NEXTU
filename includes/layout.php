@@ -160,7 +160,7 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
         <span>NEXTU</span>
       </a>
       <?php if ($hasNav): ?>
-        <div style="font-family:var(--font-display);font-weight:800;font-size:1.15rem;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><?= e($title) ?></div>
+        <div class="topbar-title"><?= e($title) ?></div>
       <?php endif; ?>
       <div class="topbar-actions">
         <button type="button" class="icon-btn" data-theme-toggle aria-label="Ganti tema tampilan">
