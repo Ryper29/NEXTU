@@ -16,12 +16,12 @@ $jurusanCount = count($rapor['jurusan']);
 $konsulTerbaru = $rapor['konsultasi'][0] ?? null;
 
 $milestones = [
-    ['lbl' => 'Skrining Awal',      'done' => $rapor['tahap']['skrining'],   'c' => 'yellow'],
-    ['lbl' => 'Tes Minat Holland',  'done' => $rapor['tahap']['holland'],    'c' => 'green'],
-    ['lbl' => 'Eksplorasi Karier',  'done' => $rapor['tahap']['eksplorasi'], 'c' => 'blue'],
-    ['lbl' => 'Rekomendasi Jurusan','done' => $rapor['tahap']['jurusan'],    'c' => 'purple'],
-    ['lbl' => 'Perencanaan Karier', 'done' => $rapor['tahap']['rencana'],    'c' => 'orange'],
-    ['lbl' => 'Konsultasi Guru BK', 'done' => $rapor['tahap']['konsultasi'], 'c' => 'pink'],
+    ['lbl' => 'Skrining Awal',       'done' => $rapor['tahap']['skrining'],   'c' => 'yellow'],
+    ['lbl' => 'Tes Minat Holland',   'done' => $rapor['tahap']['holland'],    'c' => 'green'],
+    ['lbl' => 'Eksplorasi Karier',   'done' => $rapor['tahap']['eksplorasi'], 'c' => 'blue'],
+    ['lbl' => 'Rekomendasi Jurusan', 'done' => $rapor['tahap']['jurusan'],    'c' => 'purple'],
+    ['lbl' => 'Perencanaan Karier',  'done' => $rapor['tahap']['rencana'],    'c' => 'orange'],
+    ['lbl' => 'Konsultasi Guru BK',  'done' => $rapor['tahap']['konsultasi'], 'c' => 'pink'],
 ];
 
 render_header('Beranda Siswa', 'home');
@@ -66,18 +66,27 @@ render_header('Beranda Siswa', 'home');
   </div>
 
   <?php if (!empty($prioritas)): ?>
-    <div class="say-box">
-      <?= nexi_svg('happy', 66) ?>
-      <div class="bubble">
-        <div class="small muted" style="margin-bottom:4px">Fokus yang disarankan dari Skrining Awalmu:</div>
-        <div class="row" style="gap:6px">
-          <?php foreach ($prioritas as $kodeArea):
-            $m = $skriningMeta['area'][$kodeArea] ?? null;
-            if (!$m) continue;
-          ?>
-            <a href="<?= e(base_url($m['url'])) ?>" class="btn btn-sm"><?= e($m['fitur']) ?></a>
-          <?php endforeach; ?>
+    <div class="card card-accent stack">
+      <div class="nexi-box">
+        <?= nexi_svg('happy', 58) ?>
+        <div style="flex:1;min-width:0">
+          <div class="row between" style="gap:6px">
+            <h3 style="margin:0">Fokus yang disarankan dari Skrining Awalmu</h3>
+            <a href="<?= e(base_url('pages/screening.php')) ?>" class="small">Lihat rincian</a>
+          </div>
+          <p class="small muted">Pilih salah satu layanan berikut untuk mulai melangkah:</p>
         </div>
+      </div>
+      <div class="priority-list">
+        <?php foreach ($prioritas as $kodeArea):
+          $m = $skriningMeta['area'][$kodeArea] ?? null;
+          if (!$m) continue;
+        ?>
+          <a href="<?= e(base_url($m['url'])) ?>" class="btn btn-sm">
+            <span><?= e($m['fitur']) ?></span>
+            <?= icon_svg('arrow', 17) ?>
+          </a>
+        <?php endforeach; ?>
       </div>
     </div>
   <?php else: ?>
@@ -92,50 +101,62 @@ render_header('Beranda Siswa', 'home');
 
   <div>
     <h2 style="margin-bottom:12px">Pilih Fitur NEXTU</h2>
-    <div class="feature-tiles">
-      <a href="<?= e(base_url('pages/holland_intro.php')) ?>" class="feature-tile c-green">
+    <div class="feature-grid">
+      <a href="<?= e(base_url('pages/holland_intro.php')) ?>" class="feature-card c-green">
         <span class="feature-badge"><?= icon_svg('clipboard', 26) ?></span>
-        <h3>Tes Minat & Bakat</h3>
-        <p><?= $kodeMinat ? 'Kode minatmu: ' . e($kodeMinat) . ' (klik untuk lihat materi/tes)' : 'Baca materi pengantar lalu mulai Tes Holland' ?></p>
+        <div class="feature-card-body">
+          <h3>Tes Minat & Bakat</h3>
+          <p><?= $kodeMinat ? 'Kode minatmu: ' . e($kodeMinat) . ' (buka materi atau tes)' : 'Baca materi pengantar lalu mulai Tes Holland' ?></p>
+        </div>
+        <span class="feature-card-arrow"><?= icon_svg('arrow', 20) ?></span>
       </a>
 
-      <a href="<?= e(base_url('pages/explore.php')) ?>" class="feature-tile c-blue">
+      <a href="<?= e(base_url('pages/explore.php')) ?>" class="feature-card c-blue">
         <span class="feature-badge"><?= icon_svg('briefcase', 26) ?></span>
-        <h3>Eksplorasi Karier</h3>
-        <p><?= $profesiDilihat ? e((string)$profesiDilihat) . ' dari 24 profesi sudah dilihat' : 'Kenali 24 profesi & prospek kerjanya' ?></p>
+        <div class="feature-card-body">
+          <h3>Eksplorasi Karier</h3>
+          <p><?= $profesiDilihat ? e((string)$profesiDilihat) . ' dari 24 profesi sudah dilihat' : 'Kenali 24 profesi & prospek kerjanya' ?></p>
+        </div>
+        <span class="feature-card-arrow"><?= icon_svg('arrow', 20) ?></span>
       </a>
 
-      <a href="<?= e(base_url('pages/majors.php')) ?>" class="feature-tile c-purple">
+      <a href="<?= e(base_url('pages/majors.php')) ?>" class="feature-card c-purple">
         <span class="feature-badge"><?= icon_svg('cap', 26) ?></span>
-        <h3>Rekomendasi Jurusan</h3>
-        <p><?= $jurusanCount ? e((string)$jurusanCount) . ' jurusan disimpan di pertimbangan' : 'Jelajahi 16 jurusan sesuai minatmu' ?></p>
+        <div class="feature-card-body">
+          <h3>Rekomendasi Jurusan</h3>
+          <p><?= $jurusanCount ? e((string)$jurusanCount) . ' jurusan disimpan di pertimbangan' : 'Jelajahi 16 jurusan sesuai minatmu' ?></p>
+        </div>
+        <span class="feature-card-arrow"><?= icon_svg('arrow', 20) ?></span>
       </a>
 
-      <a href="<?= e(base_url('pages/plan.php')) ?>" class="feature-tile c-orange">
+      <a href="<?= e(base_url('pages/plan.php')) ?>" class="feature-card c-orange">
         <span class="feature-badge"><?= icon_svg('calendar', 26) ?></span>
-        <h3>Perencanaan Karier</h3>
-        <p><?= $rapor['tahap']['rencana'] ? 'Rencana karier tersimpan (klik untuk tinjau)' : 'Susun langkah konkret & nilai keislaman' ?></p>
+        <div class="feature-card-body">
+          <h3>Perencanaan Karier</h3>
+          <p><?= $rapor['tahap']['rencana'] ? 'Rencana karier tersimpan (ketuk untuk tinjau)' : 'Susun langkah konkret & nilai keislaman' ?></p>
+        </div>
+        <span class="feature-card-arrow"><?= icon_svg('arrow', 20) ?></span>
+      </a>
+
+      <a href="<?= e(base_url('pages/consultation.php')) ?>" class="feature-card c-pink">
+        <span class="feature-badge"><?= icon_svg('chat', 26) ?></span>
+        <div class="feature-card-body">
+          <h3>Konsultasi dengan Guru BK</h3>
+          <p><?= $konsulTerbaru ? 'Status terbaru: ' . e(ucfirst($konsulTerbaru['status_konsultasi'])) : 'Pilih topik spesifik, ajukan jadwal, & baca balasan' ?></p>
+        </div>
+        <span class="feature-card-arrow"><?= icon_svg('arrow', 20) ?></span>
+      </a>
+
+      <a href="<?= e(base_url('pages/report.php')) ?>" class="feature-card c-yellow">
+        <span class="feature-badge"><?= icon_svg('file', 26) ?></span>
+        <div class="feature-card-body">
+          <h3>Rapor Karier Terpadu</h3>
+          <p>Ringkasan seluruh fitur dalam satu halaman siap cetak PDF.</p>
+        </div>
+        <span class="feature-card-arrow"><?= icon_svg('arrow', 20) ?></span>
       </a>
     </div>
   </div>
-
-  <a href="<?= e(base_url('pages/consultation.php')) ?>" class="feature-wide c-pink">
-    <span class="feature-badge"><?= icon_svg('chat', 26) ?></span>
-    <span style="flex:1;min-width:0">
-      <h3>Konsultasi dengan Guru BK</h3>
-      <p><?= $konsulTerbaru ? 'Status terbaru: ' . e(ucfirst($konsulTerbaru['status_konsultasi'])) : 'Pilih topik spesifik, ajukan jadwal, dan baca balasan Guru BK.' ?></p>
-    </span>
-    <?= icon_svg('arrow', 22) ?>
-  </a>
-
-  <a href="<?= e(base_url('pages/report.php')) ?>" class="feature-wide c-yellow">
-    <span class="feature-badge"><?= icon_svg('file', 26) ?></span>
-    <span style="flex:1;min-width:0">
-      <h3>Rapor Karier Terpadu (Cetak PDF)</h3>
-      <p>Lihat hasil keseluruhan seluruh fitur dalam satu halaman siap cetak.</p>
-    </span>
-    <?= icon_svg('arrow', 22) ?>
-  </a>
 
   <?php if ($konsulTerbaru && !empty($konsulTerbaru['balasan_guru_bk'])): ?>
     <div class="card card-ok">
