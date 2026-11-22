@@ -1,11 +1,14 @@
-/* Service Worker NEXTU - Solusi Luring (Offline-First) */
-const CACHE_NAME = 'nextu-cache-v2';
+/* Service Worker NEXTU - Solusi Luring (Offline-First, termasuk Font Lokal) */
+const CACHE_NAME = 'nextu-cache-v3';
 const CORE_ASSETS = [
   './',
   './index.php',
   './manifest.json',
+  './assets/css/fonts.css',
   './assets/css/app.css',
   './assets/css/print.css',
+  './assets/fonts/baloo-2.woff2',
+  './assets/fonts/nunito.woff2',
   './assets/js/app.js',
   './assets/js/offline.js',
   './assets/img/logo.svg',
@@ -36,7 +39,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Aset statis: Cache-First dengan pembaruan latar
+  // Aset statis & font lokal: Cache-First dengan pembaruan latar
   if (/\.(css|js|svg|png|woff2|json)(\?.*)?$/i.test(url.pathname + url.search)) {
     event.respondWith(
       caches.match(req, { ignoreSearch: true }).then((cached) => {

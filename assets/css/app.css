@@ -1,105 +1,154 @@
 /* ==========================================================================
-   NEXTU - Design System (Bersih, Editorial, Ramah Remaja SMP/SMA, Anti-AI-Slop)
-   - Responsif penuh: Mobile-first (nyaman di HP, tulisan besar) + Desktop Sidebar
-   - Light & Dark Mode sinkron dengan <meta name="color-scheme">
-   - 100% jalan luring tanpa ketergantungan font eksternal
+   NEXTU - Gaya Visual Selaras Prototipe Eka (NEXTU.html)
+   - Font lokal Baloo 2 (judul) + Nunito (isi), 100% jalan offline
+   - Palet biru langit #1F4FA8 + kuning matahari #FFC83A + dark mode biru malam
+   - Kartu & tombol tactile ramah SMP/SMA, tulisan besar nyaman di HP & responsif desktop
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
-  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Baloo 2", "Nunito", system-ui, -apple-system, sans-serif;
+  --font-sans: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
 
-  /* Palet Light Mode */
-  --bg: #F6F8FB;
+  /* Palet Light Mode (persis NEXTU.html) */
+  --bg: #E4EEFF;
+  --dot: #C9DAF7;
   --surface: #FFFFFF;
-  --surface-subtle: #F1F5F9;
-  --border: #E2E8F0;
-  --border-strong: #CBD5E1;
+  --surface-subtle: #F1F6FF;
+  --sky: #9CC7FF;
+  --sky-soft: #DDEBFF;
+  --border: #D2E0F6;
+  --border-strong: #B6CBEB;
 
-  --text: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #64748B;
+  --text: #14264D;
+  --text-secondary: #2B3F6B;
+  --text-muted: #4A5D87;
 
-  --accent: #1D4ED8;
-  --accent-hover: #1E40AF;
-  --accent-soft: #EFF6FF;
+  --accent: #1F4FA8;
+  --accent-hover: #173D86;
+  --accent-shade: #133573;
+  --accent-soft: #DDEBFF;
   --accent-ink: #FFFFFF;
 
-  /* Warna semantik teks & aksen tipis (tanpa blok lampu lalu lintas) */
-  --ok: #047857;
+  --sun: #FFC83A;
+  --sun-shade: #C99400;
+  --sun-ink: #4A3600;
+  --con: #FFFFFF;
+
+  /* 6 Warna Fitur khas NEXTU */
+  --green: #22A062;  --green-bg: #DAF4E5;  --green-ink: #0B6A3C;
+  --blue: #2D7BE5;   --blue-bg: #DCEBFF;   --blue-ink: #164C9B;
+  --purple: #7B53CE; --purple-bg: #EBE2FC; --purple-ink: #4A2B96;
+  --orange: #EE8420; --orange-bg: #FFE7CE; --orange-ink: #8F4703;
+  --pink: #DE4B88;   --pink-bg: #FFDCEA;   --pink-ink: #98215A;
+  --yellow: #F2B705; --yellow-bg: #FFF0BE; --yellow-ink: #6D5000;
+
+  --ok: #15803D;
   --warn: #B45309;
-  --danger: #B91C1C;
-  --info: #1D4ED8;
+  --danger: #C62F3E;
+  --info: #1F4FA8;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
 
-  --sidebar-w: 256px;
-  --topbar-h: 60px;
-  --bottomnav-h: 66px;
+  --sidebar-w: 264px;
+  --topbar-h: 62px;
+  --bottomnav-h: 68px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0B1120;
-    --surface: #111827;
-    --surface-subtle: #1E293B;
-    --border: #1F2937;
-    --border-strong: #334155;
+    --bg: #0B1430;
+    --dot: #16244E;
+    --surface: #14224A;
+    --surface-subtle: #0F1B3F;
+    --sky: #8DB8FF;
+    --sky-soft: #1D3166;
+    --border: #2A3C72;
+    --border-strong: #3B5294;
 
-    --text: #F1F5F9;
-    --text-secondary: #CBD5E1;
-    --text-muted: #94A3B8;
+    --text: #EAF0FF;
+    --text-secondary: #CBD8F6;
+    --text-muted: #A7B7DD;
 
-    --accent: #60A5FA;
-    --accent-hover: #3B82F6;
-    --accent-soft: rgba(59, 130, 246, 0.14);
-    --accent-ink: #0B1120;
+    --accent: #3F76E8;
+    --accent-hover: #5386F0;
+    --accent-shade: #244A9E;
+    --accent-soft: #1D3166;
+    --accent-ink: #FFFFFF;
 
-    --ok: #34D399;
-    --warn: #FBBF24;
-    --danger: #F87171;
-    --info: #60A5FA;
+    --sun: #FFCF4D;
+    --sun-shade: #B88700;
+    --sun-ink: #3E2E00;
+    --con: #0B1430;
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+    --green: #3CC888;  --green-bg: #11382A;  --green-ink: #8FE8BE;
+    --blue: #5C9BFF;   --blue-bg: #14335F;   --blue-ink: #AECDFF;
+    --purple: #A787F2; --purple-bg: #2C2459; --purple-ink: #D0BFFF;
+    --orange: #FFA24A; --orange-bg: #47290F; --orange-ink: #FFCDA0;
+    --pink: #F57CAC;   --pink-bg: #4B1D33;   --pink-ink: #FFB8D4;
+    --yellow: #FFD34D; --yellow-bg: #463A0B; --yellow-ink: #FFE79B;
+
+    --ok: #3CC888;
+    --warn: #FFD34D;
+    --danger: #FF8A94;
+    --info: #8DB4FF;
   }
 }
 
 :root[data-theme="dark"],
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
-  --bg: #0B1120;
-  --surface: #111827;
-  --surface-subtle: #1E293B;
-  --border: #1F2937;
-  --border-strong: #334155;
+  --bg: #0B1430;
+  --dot: #16244E;
+  --surface: #14224A;
+  --surface-subtle: #0F1B3F;
+  --sky: #8DB8FF;
+  --sky-soft: #1D3166;
+  --border: #2A3C72;
+  --border-strong: #3B5294;
 
-  --text: #F1F5F9;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
+  --text: #EAF0FF;
+  --text-secondary: #CBD8F6;
+  --text-muted: #A7B7DD;
 
-  --accent: #60A5FA;
-  --accent-hover: #3B82F6;
-  --accent-soft: rgba(59, 130, 246, 0.14);
-  --accent-ink: #0B1120;
+  --accent: #3F76E8;
+  --accent-hover: #5386F0;
+  --accent-shade: #244A9E;
+  --accent-soft: #1D3166;
+  --accent-ink: #FFFFFF;
 
-  --ok: #34D399;
-  --warn: #FBBF24;
-  --danger: #F87171;
-  --info: #60A5FA;
+  --sun: #FFCF4D;
+  --sun-shade: #B88700;
+  --sun-ink: #3E2E00;
+  --con: #0B1430;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --green: #3CC888;  --green-bg: #11382A;  --green-ink: #8FE8BE;
+  --blue: #5C9BFF;   --blue-bg: #14335F;   --blue-ink: #AECDFF;
+  --purple: #A787F2; --purple-bg: #2C2459; --purple-ink: #D0BFFF;
+  --orange: #FFA24A; --orange-bg: #47290F; --orange-ink: #FFCDA0;
+  --pink: #F57CAC;   --pink-bg: #4B1D33;   --pink-ink: #FFB8D4;
+  --yellow: #FFD34D; --yellow-bg: #463A0B; --yellow-ink: #FFE79B;
+
+  --ok: #3CC888;
+  --warn: #FFD34D;
+  --danger: #FF8A94;
+  --info: #8DB4FF;
 }
 
 :root[data-theme="light"],
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
 }
+
+/* Helper tema warna per fitur */
+.c-green  { --c: var(--green);  --cbg: var(--green-bg);  --cink: var(--green-ink); }
+.c-blue   { --c: var(--blue);   --cbg: var(--blue-bg);   --cink: var(--blue-ink); }
+.c-purple { --c: var(--purple); --cbg: var(--purple-bg); --cink: var(--purple-ink); }
+.c-orange { --c: var(--orange); --cbg: var(--orange-bg); --cink: var(--orange-ink); }
+.c-pink   { --c: var(--pink);   --cbg: var(--pink-bg);   --cink: var(--pink-ink); }
+.c-yellow { --c: var(--yellow); --cbg: var(--yellow-bg); --cink: var(--yellow-ink); --con: var(--sun-ink); }
 
 /* Reset & Dasar */
 *, *::before, *::after {
@@ -116,9 +165,11 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--text);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.6px, transparent 1.7px);
+  background-size: 24px 24px;
   min-height: 100vh;
 }
 
@@ -130,32 +181,33 @@ img, svg {
 a {
   color: var(--accent);
   text-decoration: none;
+  font-weight: 700;
 }
 a:hover {
   text-decoration: underline;
 }
 
 h1, h2, h3, h4 {
-  margin: 0 0 0.5rem 0;
-  line-height: 1.28;
-  font-weight: 700;
+  font-family: var(--font-display);
+  margin: 0 0 0.45rem 0;
+  line-height: 1.2;
+  font-weight: 800;
   color: var(--text);
-  letter-spacing: -0.015em;
 }
 
-h1 { font-size: clamp(1.5rem, 2.5vw, 1.9rem); }
-h2 { font-size: clamp(1.25rem, 2vw, 1.45rem); }
-h3 { font-size: 1.1rem; }
-h4 { font-size: 1rem; }
+h1 { font-size: clamp(1.6rem, 2.8vw, 2.05rem); }
+h2 { font-size: clamp(1.3rem, 2.1vw, 1.55rem); }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1.02rem; }
 
 p {
-  margin: 0 0 0.75rem 0;
+  margin: 0 0 0.7rem 0;
   color: var(--text-secondary);
 }
 p:last-child { margin-bottom: 0; }
 
 ul, ol {
-  margin: 0 0 0.75rem 0;
+  margin: 0 0 0.7rem 0;
   padding-left: 1.25rem;
   color: var(--text-secondary);
 }
@@ -168,7 +220,7 @@ button, input, select, textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--blue);
   outline-offset: 2px;
 }
 
@@ -218,7 +270,7 @@ button, input, select, textarea {
   z-index: 30;
   height: var(--topbar-h);
   background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -230,9 +282,11 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--text);
-  font-weight: 700;
-  font-size: 1.08rem;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.05em;
   text-decoration: none;
 }
 .topbar-brand:hover { text-decoration: none; }
@@ -247,14 +301,14 @@ button, input, select, textarea {
   width: 100%;
   max-width: 980px;
   margin: 0 auto;
-  padding: 20px 16px 32px;
+  padding: 20px 16px 34px;
 }
 
 .container-narrow {
-  max-width: 720px;
+  max-width: 740px;
 }
 
-/* Navigasi Bawah Mobile */
+/* Navigasi Bawah Mobile (persis tabbar NEXTU.html) */
 .bottom-nav {
   position: fixed;
   left: 0;
@@ -263,10 +317,11 @@ button, input, select, textarea {
   z-index: 40;
   height: var(--bottomnav-h);
   background: var(--surface);
-  border-top: 1px solid var(--border);
+  border-top: 2px solid var(--border);
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  padding: 4px 6px env(safe-area-inset-bottom, 4px);
+  gap: 4px;
+  padding: 6px 8px env(safe-area-inset-bottom, 6px);
 }
 
 .bottom-nav a {
@@ -274,11 +329,11 @@ button, input, select, textarea {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  gap: 2px;
+  font-size: 0.78rem;
+  font-weight: 800;
   color: var(--text-muted);
-  border-radius: var(--radius-sm);
+  border-radius: 14px;
   text-decoration: none;
   padding: 4px 2px;
   text-align: center;
@@ -286,7 +341,7 @@ button, input, select, textarea {
 
 .bottom-nav a.active {
   color: var(--accent);
-  background: var(--accent-soft);
+  background: var(--sky-soft);
 }
 
 /* Desktop Sidebar */
@@ -297,13 +352,13 @@ button, input, select, textarea {
     width: var(--sidebar-w);
     flex-shrink: 0;
     background: var(--surface);
-    border-right: 1px solid var(--border);
+    border-right: 2px solid var(--border);
     position: sticky;
     top: 0;
     height: 100vh;
     overflow-y: auto;
     padding: 18px 14px;
-    gap: 16px;
+    gap: 14px;
   }
 
   .sidebar-nav {
@@ -314,8 +369,8 @@ button, input, select, textarea {
   }
 
   .sidebar-section {
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: 0.8rem;
+    font-weight: 800;
     color: var(--text-muted);
     padding: 10px 12px 4px;
   }
@@ -326,10 +381,10 @@ button, input, select, textarea {
     gap: 10px;
     min-height: 44px;
     padding: 8px 12px;
-    border-radius: var(--radius-sm);
+    border-radius: 14px;
     color: var(--text-secondary);
-    font-weight: 500;
-    font-size: 0.95rem;
+    font-weight: 700;
+    font-size: 0.96rem;
     text-decoration: none;
     transition: background 0.15s ease, color 0.15s ease;
   }
@@ -340,15 +395,15 @@ button, input, select, textarea {
   }
 
   .sidebar-nav a.active {
-    background: var(--accent-soft);
+    background: var(--sky-soft);
     color: var(--accent);
-    font-weight: 600;
+    font-weight: 800;
   }
 
   .sidebar-footer {
-    border-top: 1px solid var(--border);
+    border-top: 2px solid var(--border);
     padding-top: 12px;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     color: var(--text-muted);
   }
 
@@ -369,12 +424,12 @@ button, input, select, textarea {
   }
 
   .container {
-    padding: 28px 32px 48px;
+    padding: 26px 32px 48px;
   }
 }
 
 /* ==========================================================================
-   Kartu & Tata Letak Editorial
+   Kartu, Hero NEXTU, & Tile Fitur Berwarna (persis NEXTU.html)
    ========================================================================== */
 .stack {
   display: flex;
@@ -383,40 +438,222 @@ button, input, select, textarea {
 }
 
 .stack-lg {
-  gap: 24px;
+  gap: 20px;
 }
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 20px;
-  box-shadow: var(--shadow-sm);
+  padding: 18px 20px;
+  box-shadow: 0 3px 0 var(--border);
 }
 
 .card-accent {
-  border-left: 3px solid var(--accent);
+  border-color: var(--blue);
+  box-shadow: 0 3px 0 var(--blue);
 }
 
 .card-ok {
-  border-left: 3px solid var(--ok);
+  background: var(--green-bg);
+  border-color: var(--green);
+  box-shadow: 0 3px 0 var(--green);
+  color: var(--green-ink);
+}
+.card-ok h2, .card-ok h3, .card-ok h4, .card-ok p, .card-ok li {
+  color: var(--green-ink);
 }
 
 .card-warn {
-  border-left: 3px solid var(--warn);
+  background: var(--yellow-bg);
+  border-color: var(--yellow);
+  box-shadow: 0 3px 0 var(--yellow);
+  color: var(--yellow-ink);
+}
+.card-warn h2, .card-warn h3, .card-warn p, .card-warn li {
+  color: var(--yellow-ink);
 }
 
 .card-danger {
-  border-left: 3px solid var(--danger);
+  border-color: var(--danger);
+  box-shadow: 0 3px 0 var(--danger);
 }
 
-.card-header {
+/* Hero Biru NEXTU dengan Nexi */
+.hero-nextu {
+  position: relative;
+  overflow: hidden;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 5px 0 var(--accent-shade);
+}
+
+.hero-nextu h1,
+.hero-nextu h2,
+.hero-nextu p {
+  color: var(--accent-ink);
+}
+
+.hero-nextu p {
+  opacity: 0.94;
+  font-weight: 700;
+}
+
+.hero-hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 76px;
+  pointer-events: none;
+  opacity: 0.32;
+}
+
+/* Balon Sapaan Nexi (persis .say + .bubble di NEXTU.html) */
+.say-box {
+  display: flex;
+  align-items: flex-end;
   gap: 12px;
-  margin-bottom: 12px;
+}
+
+.bubble {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px 20px 20px 6px;
+  padding: 12px 16px;
+  font-weight: 700;
+  color: var(--text);
+  box-shadow: 0 3px 0 var(--border);
+}
+
+/* Animasi Nexi mengambang lembut */
+.nexi-svg {
+  flex-shrink: 0;
+}
+.bob {
+  animation: nexi-bob 2.8s ease-in-out infinite;
+}
+@keyframes nexi-bob {
+  50% { transform: translateY(-5px); }
+}
+
+/* Tile Fitur Beranda berwarna khas NEXTU.html */
+.feature-tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 560px) {
+  .feature-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.feature-tile,
+.feature-wide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: var(--cbg);
+  border: 2px solid var(--c);
+  box-shadow: 0 4px 0 var(--c);
+  color: var(--cink);
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.feature-tile:hover,
+.feature-wide:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.feature-tile:active,
+.feature-wide:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--c);
+}
+
+.feature-tile h3,
+.feature-wide h3 {
+  color: var(--cink);
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.feature-tile p,
+.feature-wide p {
+  color: var(--cink);
+  opacity: 0.92;
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.feature-wide {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.feature-badge {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--c);
+  color: var(--con);
+}
+
+.feature-meta {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--cink);
+}
+
+/* Titik Milestone Perjalanan (persis .mdots di NEXTU.html) */
+.mdots {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.mdot {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--con);
+}
+
+.mdot.done {
+  background: var(--c);
+  border: 2px solid var(--c);
+}
+
+.mline {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border);
+  margin: 0 4px;
 }
 
 .page-header {
@@ -425,13 +662,14 @@ button, input, select, textarea {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .page-subtitle {
   color: var(--text-muted);
   font-size: 0.98rem;
-  margin-top: 4px;
+  font-weight: 600;
+  margin-top: 2px;
 }
 
 .grid-2 {
@@ -478,40 +716,47 @@ button, input, select, textarea {
 }
 
 .small {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
-.text-ok { color: var(--ok); font-weight: 600; }
-.text-warn { color: var(--warn); font-weight: 600; }
-.text-danger { color: var(--danger); font-weight: 600; }
-.text-accent { color: var(--accent); font-weight: 600; }
+.text-ok { color: var(--ok); font-weight: 800; }
+.text-warn { color: var(--warn); font-weight: 800; }
+.text-danger { color: var(--danger); font-weight: 800; }
+.text-accent { color: var(--accent); font-weight: 800; }
 
 /* ==========================================================================
-   Tombol, Tab, Chip & Skala Likert (Wajib flex/inline-flex rata tengah)
+   Tombol Tactile, Tab, Chip & Skala Likert (Wajib flex rata tengah)
    ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
+  min-height: 48px;
   padding: 10px 18px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  border: 2px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  font-weight: 600;
-  font-size: 0.96rem;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.2;
   text-align: center;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  box-shadow: 0 4px 0 var(--border);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
 }
 
 .btn:hover {
   background: var(--surface-subtle);
   text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border);
 }
 
 .btn:disabled,
@@ -524,38 +769,70 @@ button, input, select, textarea {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
+  box-shadow: 0 4px 0 var(--accent-shade);
 }
 .btn-primary:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
   color: var(--accent-ink);
 }
+.btn-primary:active {
+  box-shadow: 0 1px 0 var(--accent-shade);
+}
+
+.btn-sun {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--sun-ink);
+  box-shadow: 0 4px 0 var(--sun-shade);
+}
+.btn-sun:hover {
+  filter: brightness(0.97);
+  color: var(--sun-ink);
+}
+.btn-sun:active {
+  box-shadow: 0 1px 0 var(--sun-shade);
+}
 
 .btn-ghost {
   background: transparent;
   border-color: transparent;
+  box-shadow: none;
   color: var(--text-secondary);
 }
 .btn-ghost:hover {
   background: var(--surface-subtle);
   color: var(--text);
 }
+.btn-ghost:active {
+  transform: none;
+  box-shadow: none;
+}
 
 .btn-quiet-danger {
-  background: transparent;
+  background: var(--surface);
   border-color: var(--border);
+  box-shadow: 0 3px 0 var(--border);
   color: var(--text-muted);
 }
 .btn-quiet-danger:hover {
   border-color: var(--danger);
+  box-shadow: 0 3px 0 var(--danger);
   color: var(--danger);
-  background: transparent;
 }
 
 .btn-sm {
-  min-height: 38px;
-  padding: 6px 13px;
-  font-size: 0.88rem;
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.92rem;
+  border-radius: 13px;
+  box-shadow: 0 3px 0 var(--border);
+}
+.btn-primary.btn-sm {
+  box-shadow: 0 3px 0 var(--accent-shade);
+}
+.btn-sun.btn-sm {
+  box-shadow: 0 3px 0 var(--sun-shade);
 }
 
 .btn-block {
@@ -568,15 +845,14 @@ button, input, select, textarea {
   justify-content: center;
   width: 42px;
   height: 42px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-secondary);
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
   cursor: pointer;
 }
 .icon-btn:hover {
-  background: var(--surface-subtle);
-  color: var(--text);
+  border-color: var(--accent);
 }
 
 /* Tab Grid (Bebas horizontal scroll terpotong di mobile) */
@@ -599,15 +875,16 @@ button, input, select, textarea {
   justify-content: center;
   min-height: 44px;
   padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+  border-radius: 14px;
+  border: 2px solid var(--border);
   background: var(--surface);
   color: var(--text-secondary);
-  font-weight: 600;
-  font-size: 0.92rem;
+  font-weight: 800;
+  font-size: 0.94rem;
   text-align: center;
   cursor: pointer;
   text-decoration: none;
+  box-shadow: 0 3px 0 var(--border);
 }
 
 .tab-btn:hover {
@@ -617,11 +894,12 @@ button, input, select, textarea {
 
 .tab-btn.active {
   border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 3px 0 var(--accent-shade);
 }
 
-/* Chip Pilihan (Topik Konsultasi, Filter, dll.) */
+/* Chip Pilihan */
 .chip-list {
   display: flex;
   flex-wrap: wrap;
@@ -634,13 +912,13 @@ button, input, select, textarea {
   justify-content: center;
   gap: 6px;
   min-height: 40px;
-  padding: 7px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 2px solid var(--border);
   background: var(--surface);
   color: var(--text-secondary);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 700;
   text-align: center;
   cursor: pointer;
   user-select: none;
@@ -655,9 +933,9 @@ button, input, select, textarea {
 .chip.active,
 .chip:has(input:checked) {
   border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
 }
 
 .chip input[type="checkbox"],
@@ -667,12 +945,12 @@ button, input, select, textarea {
   pointer-events: none;
 }
 
-/* Skala Likert 4 Pilihan Tanpa Angka Bobot (Rata Tengah Vertikal di Mobile) */
+/* Skala Likert 4 Pilihan Tanpa Angka Bobot (Tactile & Rata Tengah Vertikal) */
 .likert-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 @media (min-width: 640px) {
@@ -686,17 +964,18 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 50px;
   padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  border: 2px solid var(--border);
   background: var(--surface);
   color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.92rem;
+  font-weight: 800;
   text-align: center;
   line-height: 1.25;
   cursor: pointer;
+  box-shadow: 0 3px 0 var(--border);
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
@@ -708,19 +987,19 @@ button, input, select, textarea {
 }
 
 .likert-opt:hover {
-  border-color: var(--accent);
+  border-color: var(--blue);
 }
 
 .likert-opt:has(input:checked),
 .likert-opt.checked {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 700;
+  border-color: var(--green);
+  background: var(--green-bg);
+  color: var(--green-ink);
+  box-shadow: 0 3px 0 var(--green);
 }
 
 .likert-opt:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--blue);
   outline-offset: 2px;
 }
 
@@ -734,13 +1013,14 @@ button, input, select, textarea {
 }
 
 .field label {
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 800;
+  font-size: 0.96rem;
   color: var(--text);
 }
 
 .field-hint {
   font-size: 0.86rem;
+  font-weight: 600;
   color: var(--text-muted);
   margin-top: -2px;
 }
@@ -749,13 +1029,14 @@ button, input, select, textarea {
 select.input,
 textarea.input {
   width: 100%;
-  min-height: 46px;
-  padding: 10px 13px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
+  min-height: 48px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
   background: var(--surface);
   color: var(--text);
   font-size: 1rem;
+  font-weight: 600;
   line-height: 1.45;
   transition: border-color 0.15s ease;
 }
@@ -768,7 +1049,7 @@ textarea.input {
 .input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  box-shadow: 0 0 0 3px var(--sky-soft);
 }
 
 .input:user-invalid {
@@ -777,9 +1058,9 @@ textarea.input {
 
 .field-error {
   display: none;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--danger);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .input:user-invalid + .field-error {
@@ -787,7 +1068,7 @@ textarea.input {
 }
 
 /* ==========================================================================
-   Komponen Khusus NEXTU
+   Komponen Pendukung NEXTU
    ========================================================================== */
 .nexi-box {
   display: flex;
@@ -795,32 +1076,45 @@ textarea.input {
   gap: 14px;
 }
 
-.nexi-svg {
-  flex-shrink: 0;
-}
-
 .alert {
   padding: 13px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-left: 3px solid var(--info);
+  border-radius: 16px;
+  border: 2px solid var(--blue);
+  background: var(--blue-bg);
+  color: var(--blue-ink);
   font-size: 0.95rem;
+  font-weight: 700;
   margin-bottom: 16px;
+  box-shadow: 0 3px 0 var(--blue);
 }
 
-.alert-ok { border-left-color: var(--ok); }
-.alert-error { border-left-color: var(--danger); }
-.alert-warn { border-left-color: var(--warn); }
+.alert-ok {
+  border-color: var(--green);
+  background: var(--green-bg);
+  color: var(--green-ink);
+  box-shadow: 0 3px 0 var(--green);
+}
+.alert-error {
+  border-color: var(--danger);
+  background: var(--pink-bg);
+  color: var(--danger);
+  box-shadow: 0 3px 0 var(--danger);
+}
+.alert-warn {
+  border-color: var(--yellow);
+  background: var(--yellow-bg);
+  color: var(--yellow-ink);
+  box-shadow: 0 3px 0 var(--yellow);
+}
 
 .offline-banner {
   display: none;
-  background: var(--surface-subtle);
-  border-bottom: 1px solid var(--border);
+  background: var(--yellow-bg);
+  border-bottom: 2px solid var(--yellow);
   padding: 8px 16px;
-  font-size: 0.88rem;
-  color: var(--warn);
-  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--yellow-ink);
+  font-weight: 800;
   text-align: center;
 }
 .offline-banner.show {
@@ -830,31 +1124,32 @@ textarea.input {
 /* Progress Bar & Grafik RIASEC */
 .progress-track {
   width: 100%;
-  height: 10px;
+  height: 14px;
   border-radius: 99px;
   background: var(--surface-subtle);
+  border: 2px solid var(--border);
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: var(--accent);
+  background: var(--green);
   border-radius: 99px;
-  transition: width 0.25s ease;
+  transition: width 0.28s ease;
 }
 
 .bar-row {
   display: grid;
-  grid-template-columns: 140px 1fr 56px;
+  grid-template-columns: 146px 1fr 56px;
   align-items: center;
   gap: 10px;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
 }
 
 @media (max-width: 520px) {
   .bar-row {
-    grid-template-columns: 110px 1fr 48px;
-    font-size: 0.86rem;
+    grid-template-columns: 112px 1fr 48px;
+    font-size: 0.88rem;
   }
 }
 
@@ -885,8 +1180,8 @@ textarea.input {
   gap: 2px;
   width: 100%;
   padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+  border-radius: 14px;
+  border: 2px solid var(--border);
   background: var(--surface);
   text-align: left;
   cursor: pointer;
@@ -896,11 +1191,10 @@ textarea.input {
 }
 .materi-item.active {
   border-color: var(--accent);
-  border-left: 3px solid var(--accent);
-  background: var(--accent-soft);
+  background: var(--sky-soft);
 }
 
-/* Tabel Bersih (Sentence Case, Tabular Nums) */
+/* Tabel Bersih */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -915,14 +1209,15 @@ textarea.input {
 .table th,
 .table td {
   padding: 11px 12px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
   text-align: left;
   vertical-align: top;
 }
 
 .table th {
-  font-weight: 600;
-  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--text);
   background: var(--surface-subtle);
   white-space: nowrap;
 }
@@ -944,48 +1239,49 @@ textarea.input {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
 .riasec-code {
-  font-size: 2.1rem;
+  font-family: var(--font-display);
+  font-size: 2.3rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   color: var(--accent);
 }
 
-/* Stat Card Ringkas */
 .stat-card {
   padding: 16px;
 }
 
 .stat-label {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
+  font-weight: 700;
   color: var(--text-muted);
   margin-bottom: 4px;
 }
 
 .stat-value {
-  font-size: 1.55rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
-/* Daftar Referensi Ilmiah */
 .ref-box {
   background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  border-radius: 16px;
   padding: 14px 16px;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
 .ref-box summary {
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 800;
   color: var(--text);
 }
 
@@ -994,33 +1290,9 @@ textarea.input {
   margin-bottom: 0;
 }
 
-/* Bintang Penilaian Profesi */
-.star-group {
-  display: inline-flex;
-  gap: 4px;
-}
-
-.star-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-.star-btn.active {
-  color: var(--warn);
-  border-color: var(--warn);
-}
-
 .divider {
   border: 0;
-  border-top: 1px solid var(--border);
+  border-top: 2px solid var(--border);
   margin: 14px 0;
 }
 
@@ -1032,26 +1304,24 @@ textarea.input {
 }
 
 .checkbox-row input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   margin-top: 2px;
   flex-shrink: 0;
   accent-color: var(--accent);
 }
 
-/* Halaman Autentikasi / Landing */
 .auth-wrap {
   max-width: 500px;
-  margin: 24px auto;
+  margin: 18px auto;
   padding: 0 16px 32px;
 }
 
 .landing-hero {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 20px;
   align-items: center;
-  padding: 12px 0;
 }
 
 @media (min-width: 780px) {
@@ -1068,4 +1338,11 @@ textarea.input {
 
 .step-row .input {
   flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

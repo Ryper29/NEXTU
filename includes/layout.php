@@ -4,18 +4,18 @@ declare(strict_types=1);
 require_once __DIR__ . '/auth.php';
 
 /**
- * Kumpulan ikon garis (stroke) bersih & konsisten.
+ * Kumpulan ikon garis (stroke) tegas & ramah remaja.
  */
 function icon_svg(string $name, int $size = 20): string
 {
     $paths = [
         'home'      => '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/>',
         'book'      => '<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5V5.5M8 7h8"/>',
-        'clipboard' => '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v2H9z"/><path d="M9 12l2 2 4-4M9 17h6"/>',
-        'briefcase' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0115 5v2M3 12.5h18"/>',
-        'cap'       => '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5M22 9v6"/>',
-        'calendar'  => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
-        'chat'      => '<path d="M21 11.5a8.5 8.5 0 01-12.3 7.6L4 20l1.1-4.5A8.5 8.5 0 1121 11.5z"/>',
+        'clipboard' => '<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4.5h6v2H9z"/><path d="M9 12l2 2 4-4M9 17h6"/>',
+        'briefcase' => '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 13h18"/>',
+        'cap'       => '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
+        'calendar'  => '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><circle cx="12" cy="15.5" r="2"/>',
+        'chat'      => '<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
         'file'      => '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
         'user'      => '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
         'users'     => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c2.4 0 4.5 1.6 4.5 4.5"/>',
@@ -27,33 +27,43 @@ function icon_svg(string $name, int $size = 20): string
         'check'     => '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
         'star'      => '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
         'shield'    => '<path d="M12 3l8 3.5V12c0 5-3.4 8-8 9.5C7.4 20 4 17 4 12V6.5z"/>',
+        'arrow'     => '<path d="M5 12h14M13 6l6 6-6 6"/>',
     ];
     $d = $paths[$name] ?? '';
-    return '<svg viewBox="0 0 24 24" width="' . $size . '" height="' . $size . '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $d . '</svg>';
+    return '<svg viewBox="0 0 24 24" width="' . $size . '" height="' . $size . '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $d . '</svg>';
 }
 
 /**
- * Maskot Nexi SVG versi bersih & tenang (tetap ramah remaja SMP/SMA).
+ * Maskot Nexi SVG utuh (persis karakter di NEXTU.html milik Eka).
  */
-function nexi_svg(string $mood = 'happy', int $size = 64): string
+function nexi_svg(string $mood = 'happy', int $size = 84): string
 {
+    $up = $mood === 'cheer';
+    $arms = $up
+        ? '<path d="M24 66Q8 58 12 38M96 66Q112 58 108 38"/>'
+        : '<path d="M23 74Q9 78 12 90M97 74Q111 78 108 90"/>';
+    $eyeL = '<circle cx="46" cy="64" r="5.5" fill="#14264D"/><circle cx="48" cy="62" r="1.8" fill="#FFFFFF"/>';
     $eyeR = $mood === 'wink'
-        ? '<path d="M67 64Q73 58 79 64" fill="none" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/>'
-        : '<circle cx="73" cy="63" r="4.5" fill="#0F172A"/><circle cx="74.5" cy="61.5" r="1.4" fill="#FFFFFF"/>';
+        ? '<path d="M67 65Q74 58 81 65" fill="none" stroke="#14264D" stroke-width="4" stroke-linecap="round"/>'
+        : '<circle cx="74" cy="64" r="5.5" fill="#14264D"/><circle cx="76" cy="62" r="1.8" fill="#FFFFFF"/>';
     $mouth = $mood === 'think'
-        ? '<path d="M54 78Q60 75 66 78" fill="none" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round"/>'
-        : '<path d="M52 75Q60 84 68 75" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>';
+        ? '<path d="M54 82Q60 78 66 82" fill="none" stroke="#14264D" stroke-width="3.5" stroke-linecap="round"/>'
+        : '<path d="M51 76Q60 91 69 76Z" fill="#14264D" stroke="#14264D" stroke-width="3" stroke-linejoin="round"/><path d="M56 84Q60 89 64 84Q60 81 56 84Z" fill="#FF8FB1"/>';
 
-    return '<svg class="nexi-svg" viewBox="0 0 120 120" width="' . $size . '" height="' . $size . '" role="img" aria-label="Maskot Nexi">'
-        . '<ellipse cx="60" cy="69" rx="34" ry="31" fill="#DBEAFE" stroke="#1E40AF" stroke-width="3"/>'
-        . '<circle cx="47" cy="63" r="4.5" fill="#0F172A"/><circle cx="48.5" cy="61.5" r="1.4" fill="#FFFFFF"/>'
-        . $eyeR
-        . '<ellipse cx="38" cy="72" rx="4.5" ry="2.6" fill="#93C5FD" opacity="0.8"/>'
-        . '<ellipse cx="82" cy="72" rx="4.5" ry="2.6" fill="#93C5FD" opacity="0.8"/>'
+    return '<svg class="nexi-svg bob" viewBox="0 0 120 120" width="' . $size . '" height="' . $size . '" role="img" aria-label="Maskot Nexi">'
+        . '<ellipse cx="60" cy="112" rx="26" ry="4" fill="#14264D" opacity=".14"/>'
+        . '<g stroke="#14264D" stroke-width="7" stroke-linecap="round" fill="none">' . $arms . '</g>'
+        . '<ellipse cx="46" cy="104" rx="9" ry="6" fill="#14264D"/>'
+        . '<ellipse cx="74" cy="104" rx="9" ry="6" fill="#14264D"/>'
+        . '<ellipse cx="60" cy="70" rx="38" ry="34" style="fill:var(--sky)" stroke="#14264D" stroke-width="4"/>'
+        . '<path d="M37 54Q41 45 52 42" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".85"/>'
+        . $eyeL . $eyeR
+        . '<ellipse cx="35" cy="75" rx="6" ry="3.6" fill="#FF8FB1" opacity=".75"/>'
+        . '<ellipse cx="85" cy="75" rx="6" ry="3.6" fill="#FF8FB1" opacity=".75"/>'
         . $mouth
-        . '<g transform="translate(-2 -10)">'
-        . '<path d="M84 18L47 31l14 5-2 11z" fill="#F59E0B" stroke="#1E40AF" stroke-width="2.5" stroke-linejoin="round"/>'
-        . '<path d="M84 18L61 36" fill="none" stroke="#1E40AF" stroke-width="2" stroke-linecap="round"/>'
+        . '<g transform="translate(-2 -13)">'
+        . '<path d="M84 16L46 30l15 5-3 12z" fill="#FFC83A" stroke="#14264D" stroke-width="3" stroke-linejoin="round"/>'
+        . '<path d="M84 16L61 35" fill="none" stroke="#14264D" stroke-width="2.4" stroke-linecap="round"/>'
         . '</g></svg>';
 }
 
@@ -85,11 +95,12 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
       } catch (e) {}
     })();
   </script>
-  <meta name="theme-color" content="#1D4ED8">
+  <meta name="theme-color" content="#1F4FA8">
   <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
   <title><?= e($title) ?> - NEXTU</title>
   <link rel="manifest" href="<?= e(base_url('manifest.json')) ?>">
   <link rel="icon" type="image/svg+xml" href="<?= e(asset_url('assets/img/logo.svg')) ?>">
+  <link rel="stylesheet" href="<?= e(asset_url('assets/css/fonts.css')) ?>">
   <link rel="stylesheet" href="<?= e(asset_url('assets/css/app.css')) ?>">
   <link rel="stylesheet" href="<?= e(asset_url('assets/css/print.css')) ?>" media="print">
 </head>
@@ -98,7 +109,7 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
   <?php if ($hasNav): ?>
     <aside class="sidebar" aria-label="Navigasi utama">
       <a class="topbar-brand" href="<?= e(base_url($isBk ? 'bk/dashboard.php' : 'pages/home.php')) ?>">
-        <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="32" height="32">
+        <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="36" height="36">
         <span>NEXTU</span>
       </a>
 
@@ -131,7 +142,7 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
       </nav>
 
       <div class="sidebar-footer">
-        <div style="font-weight:600;color:var(--text)"><?= e($user['nama_lengkap']) ?></div>
+        <div style="font-weight:800;color:var(--text)"><?= e($user['nama_lengkap']) ?></div>
         <div><?= e($isBk ? 'Guru BK / Peneliti' : ($user['jenjang_kelas'] ?? 'Siswa')) ?></div>
         <a href="<?= e(base_url('pages/logout.php')) ?>" class="btn btn-sm" style="margin-top:10px;width:100%">
           <?= icon_svg('logout', 16) ?><span>Keluar</span>
@@ -145,20 +156,20 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
 
     <header class="topbar">
       <a class="topbar-brand<?= $hasNav ? ' mobile-only-brand' : '' ?>" href="<?= e(base_url($user ? ($isBk ? 'bk/dashboard.php' : 'pages/home.php') : 'index.php')) ?>">
-        <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="30" height="30">
+        <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="34" height="34">
         <span>NEXTU</span>
       </a>
       <?php if ($hasNav): ?>
-        <div class="small muted" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><?= e($title) ?></div>
+        <div style="font-family:var(--font-display);font-weight:800;font-size:1.15rem;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><?= e($title) ?></div>
       <?php endif; ?>
       <div class="topbar-actions">
         <button type="button" class="icon-btn" data-theme-toggle aria-label="Ganti tema tampilan">
-          <span data-icon-dark><?= icon_svg('moon', 18) ?></span>
-          <span data-icon-light style="display:none"><?= icon_svg('sun', 18) ?></span>
+          <span data-icon-dark><?= icon_svg('moon', 19) ?></span>
+          <span data-icon-light style="display:none"><?= icon_svg('sun', 19) ?></span>
         </button>
         <?php if ($user): ?>
           <a href="<?= e(base_url('pages/logout.php')) ?>" class="icon-btn" aria-label="Keluar dari akun" title="Keluar">
-            <?= icon_svg('logout', 18) ?>
+            <?= icon_svg('logout', 19) ?>
           </a>
         <?php endif; ?>
       </div>
@@ -189,17 +200,17 @@ function render_footer(string $activeNav = '', bool $showNav = true): void
 <?php if ($hasNav): ?>
   <nav class="bottom-nav" aria-label="Navigasi bawah">
     <?php if ($isBk): ?>
-      <a href="<?= e(base_url('bk/dashboard.php')) ?>" class="<?= $activeNav === 'bk_dashboard' ? 'active' : '' ?>"><?= icon_svg('home', 20) ?><span>Beranda</span></a>
-      <a href="<?= e(base_url('bk/students.php')) ?>" class="<?= $activeNav === 'bk_students' ? 'active' : '' ?>"><?= icon_svg('users', 20) ?><span>Siswa</span></a>
-      <a href="<?= e(base_url('bk/consultations.php')) ?>" class="<?= $activeNav === 'bk_consultations' ? 'active' : '' ?>"><?= icon_svg('chat', 20) ?><span>Konsul</span></a>
-      <a href="<?= e(base_url('bk/evaluations.php')) ?>" class="<?= $activeNav === 'bk_evaluations' ? 'active' : '' ?>"><?= icon_svg('chart', 20) ?><span>Evaluasi</span></a>
-      <a href="<?= e(base_url('pages/materials.php')) ?>" class="<?= $activeNav === 'materials' ? 'active' : '' ?>"><?= icon_svg('book', 20) ?><span>Materi</span></a>
+      <a href="<?= e(base_url('bk/dashboard.php')) ?>" class="<?= $activeNav === 'bk_dashboard' ? 'active' : '' ?>"><?= icon_svg('home', 22) ?><span>Beranda</span></a>
+      <a href="<?= e(base_url('bk/students.php')) ?>" class="<?= $activeNav === 'bk_students' ? 'active' : '' ?>"><?= icon_svg('users', 22) ?><span>Siswa</span></a>
+      <a href="<?= e(base_url('bk/consultations.php')) ?>" class="<?= $activeNav === 'bk_consultations' ? 'active' : '' ?>"><?= icon_svg('chat', 22) ?><span>Konsul</span></a>
+      <a href="<?= e(base_url('bk/evaluations.php')) ?>" class="<?= $activeNav === 'bk_evaluations' ? 'active' : '' ?>"><?= icon_svg('chart', 22) ?><span>Evaluasi</span></a>
+      <a href="<?= e(base_url('pages/materials.php')) ?>" class="<?= $activeNav === 'materials' ? 'active' : '' ?>"><?= icon_svg('book', 22) ?><span>Materi</span></a>
     <?php else: ?>
-      <a href="<?= e(base_url('pages/home.php')) ?>" class="<?= $activeNav === 'home' ? 'active' : '' ?>"><?= icon_svg('home', 20) ?><span>Beranda</span></a>
-      <a href="<?= e(base_url('pages/holland_intro.php')) ?>" class="<?= $activeNav === 'holland' ? 'active' : '' ?>"><?= icon_svg('clipboard', 20) ?><span>Tes</span></a>
-      <a href="<?= e(base_url('pages/explore.php')) ?>" class="<?= $activeNav === 'explore' ? 'active' : '' ?>"><?= icon_svg('briefcase', 20) ?><span>Karier</span></a>
-      <a href="<?= e(base_url('pages/report.php')) ?>" class="<?= $activeNav === 'report' ? 'active' : '' ?>"><?= icon_svg('file', 20) ?><span>Rapor</span></a>
-      <a href="<?= e(base_url('pages/profile.php')) ?>" class="<?= $activeNav === 'profile' ? 'active' : '' ?>"><?= icon_svg('user', 20) ?><span>Profil</span></a>
+      <a href="<?= e(base_url('pages/home.php')) ?>" class="<?= $activeNav === 'home' ? 'active' : '' ?>"><?= icon_svg('home', 22) ?><span>Beranda</span></a>
+      <a href="<?= e(base_url('pages/holland_intro.php')) ?>" class="<?= $activeNav === 'holland' ? 'active' : '' ?>"><?= icon_svg('clipboard', 22) ?><span>Tes</span></a>
+      <a href="<?= e(base_url('pages/explore.php')) ?>" class="<?= $activeNav === 'explore' ? 'active' : '' ?>"><?= icon_svg('briefcase', 22) ?><span>Karier</span></a>
+      <a href="<?= e(base_url('pages/report.php')) ?>" class="<?= $activeNav === 'report' ? 'active' : '' ?>"><?= icon_svg('file', 22) ?><span>Rapor</span></a>
+      <a href="<?= e(base_url('pages/profile.php')) ?>" class="<?= $activeNav === 'profile' ? 'active' : '' ?>"><?= icon_svg('user', 22) ?><span>Profil</span></a>
     <?php endif; ?>
   </nav>
 <?php endif; ?>

@@ -11,6 +11,7 @@
 
   body {
     background: #FFFFFF !important;
+    background-image: none !important;
     color: #000000 !important;
     font-size: 11pt !important;
     line-height: 1.45 !important;
