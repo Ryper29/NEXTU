@@ -103,7 +103,7 @@ render_header('Tes Minat Holland (RIASEC)', 'holland');
     </p>
   </div>
 
-  <form method="post" class="stack" id="holland-form" data-offline-form="holland">
+  <form method="post" class="stack" id="holland-form" data-offline-form="holland" novalidate>
     <?= csrf_field() ?>
 
     <?php foreach ($butir as $idx => $item):

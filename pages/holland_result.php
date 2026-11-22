@@ -124,7 +124,6 @@ render_header('Hasil Tes Minat Holland', 'holland');
   <div class="row">
     <a href="<?= e(base_url('pages/explore.php')) ?>" class="btn btn-primary">Lanjut ke Eksplorasi 24 Profesi</a>
     <a href="<?= e(base_url('pages/majors.php')) ?>" class="btn">Lihat Rekomendasi Jurusan</a>
-    <a href="<?= e(base_url('pages/report.php')) ?>" class="btn">Lihat Rapor Terpadu</a>
   </div>
 </div>
 

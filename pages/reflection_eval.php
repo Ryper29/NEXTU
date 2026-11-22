@@ -151,7 +151,7 @@ render_header('Refleksi Akhir & Evaluasi NEXTU', 'eval');
         </div>
       <?php endif; ?>
 
-      <form method="post" class="stack">
+      <form method="post" class="stack" novalidate>
         <?= csrf_field() ?>
         <input type="hidden" name="aksi" value="simpan_evaluasi">
 
@@ -191,8 +191,7 @@ render_header('Refleksi Akhir & Evaluasi NEXTU', 'eval');
           <?php endforeach; ?>
         </div>
 
-        <div class="row between">
-          <a href="<?= e(base_url('pages/home.php')) ?>" class="btn btn-ghost">Kembali ke Beranda</a>
+        <div>
           <button type="submit" class="btn btn-primary"><?= $evalLama ? 'Perbarui Penilaian NEXTU' : 'Kirim Penilaian NEXTU' ?></button>
         </div>
       </form>

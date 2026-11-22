@@ -95,15 +95,18 @@ render_header('Persetujuan Informasi (Informed Consent)', '', false);
 
       <hr class="divider">
 
-      <form method="post" class="stack">
+      <form method="post" class="stack" novalidate>
         <?= csrf_field() ?>
-        <label class="checkbox-row">
-          <input type="checkbox" name="setuju_consent" value="1" required>
-          <span>
-            Saya telah membaca dan memahami tujuan, kerahasiaan, batasan layanan, serta hak privasi data pada aplikasi NEXTU,
-            dan saya bersedia mengikuti kegiatan bimbingan karier ini secara sukarela.
-          </span>
-        </label>
+        <div class="field" style="gap:4px">
+          <label class="checkbox-row">
+            <input type="checkbox" name="setuju_consent" value="1" required>
+            <span>
+              Saya telah membaca dan memahami tujuan, kerahasiaan, batasan layanan, serta hak privasi data pada aplikasi NEXTU,
+              dan saya bersedia mengikuti kegiatan bimbingan karier ini secara sukarela.
+            </span>
+          </label>
+          <span class="field-error">Centang pernyataan persetujuan terlebih dahulu.</span>
+        </div>
 
         <div class="row between" style="margin-top:6px">
           <a href="<?= e(base_url('index.php')) ?>" class="btn btn-ghost">Kembali</a>

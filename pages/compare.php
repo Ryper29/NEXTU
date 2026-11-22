@@ -122,14 +122,15 @@ render_header('Lembar Eksplorasi & Perbandingan Profesi', 'explore');
         ?>
           <div class="field">
             <label>Tingkat ketertarikanmu pada <?= e($p['nama']) ?></label>
-            <div class="chip-list">
+            <div class="rating-grid" role="radiogroup" aria-label="Ketertarikan pada <?= e($p['nama']) ?>">
               <?php
-              $opsiBintang = [1 => '1 - Sangat Rendah', 2 => '2 - Rendah', 3 => '3 - Cukup', 4 => '4 - Tinggi', 5 => '5 - Sangat Tinggi'];
+              $opsiBintang = [1 => 'Sangat Rendah', 2 => 'Rendah', 3 => 'Cukup', 4 => 'Tinggi', 5 => 'Sangat Tinggi'];
               foreach ($opsiBintang as $n => $lbl):
               ?>
-                <label class="chip<?= $val === $n ? ' active' : '' ?>">
+                <label class="rating-opt<?= $val === $n ? ' active' : '' ?>" title="<?= e($lbl) ?>">
                   <input type="radio" name="rating_<?= e($p['id']) ?>" value="<?= $n ?>"<?= $val === $n ? ' checked' : '' ?>>
-                  <span><?= e($lbl) ?></span>
+                  <span class="tabular" style="font-size:1.05rem"><?= $n ?></span>
+                  <span style="font-size:0.7rem;opacity:0.88"><?= e($lbl) ?></span>
                 </label>
               <?php endforeach; ?>
             </div>

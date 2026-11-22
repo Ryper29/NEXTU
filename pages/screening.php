@@ -104,7 +104,7 @@ render_header('Kuesioner Skrining Awal', 'screening');
     <div class="alert alert-error" role="alert"><?= e($error) ?></div>
   <?php endif; ?>
 
-  <form method="post" class="stack" data-offline-form="skrining">
+  <form method="post" class="stack" data-offline-form="skrining" novalidate>
     <?= csrf_field() ?>
 
     <div class="card card-accent">
@@ -135,7 +135,11 @@ render_header('Kuesioner Skrining Awal', 'screening');
     <?php endforeach; ?>
 
     <div class="row between">
-      <a href="<?= e(base_url('pages/home.php')) ?>" class="btn btn-ghost">Lewati ke Beranda</a>
+      <?php if (!$existing): ?>
+        <a href="<?= e(base_url('pages/home.php')) ?>" class="btn btn-ghost">Lewati ke Beranda</a>
+      <?php else: ?>
+        <span></span>
+      <?php endif; ?>
       <button type="submit" class="btn btn-primary"><?= $existing ? 'Perbarui Hasil Skrining' : 'Simpan & Lihat Pemetaan' ?></button>
     </div>
   </form>

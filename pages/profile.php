@@ -47,7 +47,7 @@ render_header('Profil & Privasi Data', 'profile');
     <div class="alert alert-error" role="alert"><?= e($error) ?></div>
   <?php endif; ?>
 
-  <form method="post" class="card stack">
+  <form method="post" class="card stack" novalidate>
     <?= csrf_field() ?>
     <input type="hidden" name="aksi" value="ubah_profil">
     <h2>Identitas Akun</h2>
@@ -55,6 +55,7 @@ render_header('Profil & Privasi Data', 'profile');
     <div class="field">
       <label for="pr-nama">Nama lengkap atau panggilan</label>
       <input class="input" id="pr-nama" name="nama_lengkap" type="text" required minlength="2" maxlength="100" value="<?= e($user['nama_lengkap']) ?>">
+      <span class="field-error">Isi nama minimal 2 huruf.</span>
     </div>
 
     <div class="field">

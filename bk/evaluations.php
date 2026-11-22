@@ -118,12 +118,12 @@ render_header('Rekap Evaluasi Produk NEXTU', 'bk_evaluations');
           $sumGrup = $skorPerItem[$gi * 3] + $skorPerItem[$gi * 3 + 1] + $skorPerItem[$gi * 3 + 2];
           $pctGrup = round(($sumGrup / ($N * 3 * 4)) * 100, 2);
         ?>
-          <div class="bar-row" style="grid-template-columns:220px 1fr 70px">
+          <div class="bar-row-aspect">
             <div class="small"><strong><?= e($aspek['judul']) ?></strong></div>
+            <div class="tabular small aspect-pct" style="font-weight:800"><?= e((string)$pctGrup) ?>%</div>
             <div class="progress-track">
               <div class="progress-fill" style="width:<?= (int)round($pctGrup) ?>%"></div>
             </div>
-            <div class="tabular small" style="text-align:right;font-weight:600"><?= e((string)$pctGrup) ?>%</div>
           </div>
         <?php endforeach; ?>
       </div>
@@ -184,7 +184,7 @@ render_header('Rekap Evaluasi Produk NEXTU', 'bk_evaluations');
   <?php endif; ?>
 
   <!-- Pengaturan fleksibel Catatan General Dosen No. 8 -->
-  <form method="post" class="card stack no-print">
+  <form method="post" class="card stack no-print" novalidate>
     <?= csrf_field() ?>
     <input type="hidden" name="aksi" value="simpan_mode_evaluasi">
     <h2>Pengaturan Lokasi Angket Evaluasi (Catatan Dosen No. 8)</h2>
