@@ -25,8 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirect('pages/screening.php');
         }
 
-        set_flash('ok', 'Persetujuan informasi tercatat. Silakan masuk atau buat akun siswa.');
-        redirect('pages/login.php?tab=daftar');
+        set_flash('ok', 'Persetujuan informasi tercatat. Silakan lanjut membuat akun siswa.');
+        redirect('pages/register.php');
     }
 }
 

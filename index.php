@@ -19,21 +19,14 @@ render_header('Beranda Pembuka', '', false);
     </svg>
     <div class="landing-hero" style="position:relative;z-index:1;width:100%">
       <div class="stack">
-        <div class="row" style="gap:10px">
-          <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="48" height="48">
-          <div>
-            <div style="font-family:var(--font-display);font-weight:800;font-size:1.75rem;line-height:1;letter-spacing:0.06em">NEXTU</div>
-            <div class="small" style="opacity:0.95;font-weight:800">Next You, Better Future</div>
-          </div>
-        </div>
+        <div class="small" style="opacity:0.95;font-weight:800;letter-spacing:0.03em">Next You, Better Future</div>
         <h1 style="margin:0">Kenali potensimu, raih masa depanmu!</h1>
         <p style="font-size:1.02rem">
           Media interaktif Bimbingan dan Konseling Karier untuk siswa <strong>SMP kelas VII-IX</strong> dan <strong>SMA kelas X-XII</strong>.
           Kenali minat-bakatmu, jelajahi 24 profesi dan 16 jurusan, susun rencana karier, lalu diskusikan bersama Guru BK.
         </p>
         <div class="row" style="margin-top:4px">
-          <a href="<?= e(base_url('pages/login.php?tab=daftar')) ?>" class="btn btn-sun">Mulai Sekarang</a>
-          <a href="<?= e(base_url('pages/login.php')) ?>" class="btn">Masuk Akun / Guru BK</a>
+          <a href="<?= e(base_url('pages/login.php')) ?>" class="btn btn-sun">Mulai Sekarang</a>
         </div>
       </div>
 
