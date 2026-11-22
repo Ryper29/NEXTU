@@ -1,0 +1,19 @@
+{
+  "name": "NEXTU - Next You, Better Future",
+  "short_name": "NEXTU",
+  "description": "Media Interaktif Bimbingan dan Konseling Karier untuk siswa SMP (VII-IX) dan SMA (X-XII).",
+  "start_url": "./index.php",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1E40AF",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "assets/img/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
