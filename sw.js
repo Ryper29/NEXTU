@@ -1,5 +1,5 @@
-/* Service Worker NEXTU - Solusi Luring (Offline-First, termasuk Font Lokal) */
-const CACHE_NAME = 'nextu-cache-v7';
+/* Service Worker NEXTU - Solusi Luring (Offline-First, cache-busting akurat) */
+const CACHE_NAME = 'nextu-cache-v8';
 const CORE_ASSETS = [
   './',
   './index.php',
@@ -39,18 +39,20 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Aset statis & font lokal: Cache-First dengan pembaruan latar
+  // Aset statis & font lokal: hormati ?v=filemtime(...) saat online, fallback ignoreSearch hanya saat offline
   if (/\.(css|js|svg|png|woff2|json)(\?.*)?$/i.test(url.pathname + url.search)) {
     event.respondWith(
-      caches.match(req, { ignoreSearch: true }).then((cached) => {
-        const netFetch = fetch(req).then((res) => {
-          if (res && res.status === 200) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, clone));
-          }
-          return res;
-        }).catch(() => cached);
-        return cached || netFetch;
+      caches.match(req).then((exactCached) => {
+        if (exactCached) return exactCached;
+        return fetch(req)
+          .then((res) => {
+            if (res && res.status === 200) {
+              const clone = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+            }
+            return res;
+          })
+          .catch(() => caches.match(req, { ignoreSearch: true }));
       })
     );
     return;
