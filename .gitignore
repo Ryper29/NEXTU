@@ -1,0 +1,17 @@
+# Folder referensi internal & data klien (NPM, WA, PDF asli)
+Referensi/
+
+# Kredensial database lokal & environment
+config/database.local.php
+.env
+.env.*
+
+# Log, cache, berkas sementara, dan arsip
+*.log
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

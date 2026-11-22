@@ -1,0 +1,33 @@
+# Keamanan & Konfigurasi Apache untuk NEXTU
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Blokir total akses HTTP ke folder internal & berkas rahasia
+  RewriteRule ^(Referensi|config|database|includes|data)(/.*)?$ - [F,L,NC]
+  RewriteRule ^(\.git|\.gitignore|\.env|composer\.(json|lock)|README\.md)$ - [F,L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Cache aset statis (CSS & JS menggunakan cache-busting ?v=filemtime(...))
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 14 days"
+  ExpiresByType image/png "access plus 14 days"
+</IfModule>
+
+# Pastikan sw.js selalu diperiksa ulang oleh browser
+<Files "sw.js">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </IfModule>
+</Files>
