@@ -70,7 +70,7 @@ function nexi_svg(string $mood = 'happy', int $size = 84): string
 }
 
 /**
- * Mencetak bagian pembuka dokumen HTML + navigasi (jika login).
+ * Mencetak bagian pembuka dokumen HTML + sidebar desktop (jika login).
  */
 function render_header(string $title, string $activeNav = '', bool $showNav = true): void
 {
@@ -109,17 +109,11 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
 <body>
 <div class="app-shell<?= $hasNav ? '' : ' no-nav' ?>">
   <?php if ($hasNav): ?>
-    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-    <aside class="sidebar" id="app-sidebar" aria-label="Navigasi utama">
-      <div class="sidebar-head">
-        <a class="topbar-brand" href="<?= e(base_url($isBk ? 'bk/dashboard.php' : 'pages/home.php')) ?>">
-          <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="36" height="36">
-          <span>NEXTU</span>
-        </a>
-        <button type="button" class="icon-btn drawer-close" data-drawer-close aria-label="Tutup menu">
-          <?= icon_svg('close', 19) ?>
-        </button>
-      </div>
+    <aside class="sidebar" aria-label="Navigasi desktop">
+      <a class="topbar-brand" href="<?= e(base_url($isBk ? 'bk/dashboard.php' : 'pages/home.php')) ?>">
+        <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="36" height="36">
+        <span>NEXTU</span>
+      </a>
 
       <nav class="sidebar-nav">
         <?php if ($isBk): ?>
@@ -163,17 +157,10 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
     <div id="offline-banner" class="offline-banner" role="status" aria-live="polite"></div>
 
     <header class="topbar">
-      <div class="topbar-left">
-        <?php if ($hasNav): ?>
-          <button type="button" class="icon-btn mobile-menu-btn" data-drawer-open aria-label="Buka menu navigasi" aria-controls="app-sidebar" aria-expanded="false">
-            <?= icon_svg('menu', 20) ?>
-          </button>
-        <?php endif; ?>
-        <a class="topbar-brand<?= $hasNav ? ' mobile-only-brand' : '' ?>" href="<?= e(base_url($user ? ($isBk ? 'bk/dashboard.php' : 'pages/home.php') : 'index.php')) ?>">
-          <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="34" height="34">
-          <span>NEXTU</span>
-        </a>
-      </div>
+      <a class="topbar-brand<?= $hasNav ? ' mobile-only-brand' : '' ?>" href="<?= e(base_url($user ? ($isBk ? 'bk/dashboard.php' : 'pages/home.php') : 'index.php')) ?>">
+        <img src="<?= e(asset_url('assets/img/logo.svg')) ?>" alt="" width="34" height="34">
+        <span>NEXTU</span>
+      </a>
       <?php if ($hasNav): ?>
         <div class="topbar-context">
           <?php if ($isBk): ?>
@@ -188,11 +175,6 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
           <span data-icon-dark><?= icon_svg('moon', 19) ?></span>
           <span data-icon-light style="display:none"><?= icon_svg('sun', 19) ?></span>
         </button>
-        <?php if ($user): ?>
-          <a href="<?= e(base_url('pages/logout.php')) ?>" class="icon-btn" aria-label="Keluar dari akun" title="Keluar">
-            <?= icon_svg('logout', 19) ?>
-          </a>
-        <?php endif; ?>
       </div>
     </header>
 
@@ -206,32 +188,97 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
 }
 
 /**
- * Mencetak bagian penutup dokumen HTML + bottom navigation mobile + skrip.
+ * Mencetak bagian penutup dokumen HTML + Bottom Nav & Sheet Menu mobile (Pola A) + skrip.
  */
 function render_footer(string $activeNav = '', bool $showNav = true): void
 {
     $user = current_user();
     $isBk = $user && $user['peran'] === 'guru_bk';
     $hasNav = $showNav && $user !== null;
+
+    $sheetActive = $isBk
+        ? in_array($activeNav, ['materials', 'worksheets'], true)
+        : in_array($activeNav, ['screening', 'materials', 'majors', 'plan', 'consultation', 'eval', 'worksheets', 'profile'], true);
     ?>
     </main>
   </div>
 </div>
 
 <?php if ($hasNav): ?>
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+
+  <section class="bottom-sheet" id="mobile-menu-sheet" aria-label="Menu lainnya" aria-hidden="true">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <div>
+        <div style="font-family:var(--font-display);font-weight:800;font-size:1.15rem;color:var(--text)">Menu Lainnya</div>
+        <div class="small muted"><?= e($user['nama_lengkap']) ?> - <?= e($isBk ? 'Guru BK / Peneliti' : ($user['jenjang_kelas'] ?? 'Siswa')) ?></div>
+      </div>
+      <button type="button" class="icon-btn" data-sheet-close aria-label="Tutup menu">
+        <?= icon_svg('close', 19) ?>
+      </button>
+    </div>
+
+    <nav class="sheet-grid" aria-label="Daftar menu tambahan">
+      <?php if ($isBk): ?>
+        <a href="<?= e(base_url('pages/materials.php')) ?>" class="sheet-link<?= $activeNav === 'materials' ? ' active' : '' ?>">
+          <?= icon_svg('book', 20) ?><span>Ruang Materi & Teori</span>
+        </a>
+        <a href="<?= e(base_url('pages/offline_worksheets.php')) ?>" class="sheet-link<?= $activeNav === 'worksheets' ? ' active' : '' ?>">
+          <?= icon_svg('printer', 20) ?><span>Lembar Kerja Luring</span>
+        </a>
+      <?php else: ?>
+        <a href="<?= e(base_url('pages/screening.php')) ?>" class="sheet-link<?= $activeNav === 'screening' ? ' active' : '' ?>">
+          <?= icon_svg('shield', 20) ?><span>Skrining Awal</span>
+        </a>
+        <a href="<?= e(base_url('pages/materials.php')) ?>" class="sheet-link<?= $activeNav === 'materials' ? ' active' : '' ?>">
+          <?= icon_svg('book', 20) ?><span>Ruang Materi</span>
+        </a>
+        <a href="<?= e(base_url('pages/majors.php')) ?>" class="sheet-link<?= $activeNav === 'majors' ? ' active' : '' ?>">
+          <?= icon_svg('cap', 20) ?><span>Rekomendasi Jurusan</span>
+        </a>
+        <a href="<?= e(base_url('pages/plan.php')) ?>" class="sheet-link<?= $activeNav === 'plan' ? ' active' : '' ?>">
+          <?= icon_svg('calendar', 20) ?><span>Perencanaan Karier</span>
+        </a>
+        <a href="<?= e(base_url('pages/consultation.php')) ?>" class="sheet-link<?= $activeNav === 'consultation' ? ' active' : '' ?>">
+          <?= icon_svg('chat', 20) ?><span>Konsultasi BK</span>
+        </a>
+        <a href="<?= e(base_url('pages/reflection_eval.php')) ?>" class="sheet-link<?= $activeNav === 'eval' ? ' active' : '' ?>">
+          <?= icon_svg('star', 20) ?><span>Refleksi & Evaluasi</span>
+        </a>
+        <a href="<?= e(base_url('pages/offline_worksheets.php')) ?>" class="sheet-link<?= $activeNav === 'worksheets' ? ' active' : '' ?>">
+          <?= icon_svg('printer', 20) ?><span>Lembar Kerja Luring</span>
+        </a>
+        <a href="<?= e(base_url('pages/profile.php')) ?>" class="sheet-link<?= $activeNav === 'profile' ? ' active' : '' ?>">
+          <?= icon_svg('user', 20) ?><span>Profil & Privasi</span>
+        </a>
+      <?php endif; ?>
+    </nav>
+
+    <div class="sheet-footer">
+      <a href="<?= e(base_url('pages/logout.php')) ?>" class="btn btn-quiet-danger btn-sm btn-block">
+        <?= icon_svg('logout', 17) ?><span>Keluar dari Akun</span>
+      </a>
+    </div>
+  </section>
+
   <nav class="bottom-nav" aria-label="Navigasi bawah">
     <?php if ($isBk): ?>
       <a href="<?= e(base_url('bk/dashboard.php')) ?>" class="<?= $activeNav === 'bk_dashboard' ? 'active' : '' ?>"><?= icon_svg('home', 22) ?><span>Beranda</span></a>
       <a href="<?= e(base_url('bk/students.php')) ?>" class="<?= $activeNav === 'bk_students' ? 'active' : '' ?>"><?= icon_svg('users', 22) ?><span>Siswa</span></a>
       <a href="<?= e(base_url('bk/consultations.php')) ?>" class="<?= $activeNav === 'bk_consultations' ? 'active' : '' ?>"><?= icon_svg('chat', 22) ?><span>Konsul</span></a>
       <a href="<?= e(base_url('bk/evaluations.php')) ?>" class="<?= $activeNav === 'bk_evaluations' ? 'active' : '' ?>"><?= icon_svg('chart', 22) ?><span>Evaluasi</span></a>
-      <a href="<?= e(base_url('pages/materials.php')) ?>" class="<?= $activeNav === 'materials' ? 'active' : '' ?>"><?= icon_svg('book', 22) ?><span>Materi</span></a>
+      <button type="button" class="bottom-nav-btn<?= $sheetActive ? ' active' : '' ?>" data-sheet-open aria-controls="mobile-menu-sheet" aria-expanded="false">
+        <?= icon_svg('menu', 22) ?><span>Menu</span>
+      </button>
     <?php else: ?>
       <a href="<?= e(base_url('pages/home.php')) ?>" class="<?= $activeNav === 'home' ? 'active' : '' ?>"><?= icon_svg('home', 22) ?><span>Beranda</span></a>
       <a href="<?= e(base_url('pages/holland_intro.php')) ?>" class="<?= $activeNav === 'holland' ? 'active' : '' ?>"><?= icon_svg('clipboard', 22) ?><span>Tes</span></a>
       <a href="<?= e(base_url('pages/explore.php')) ?>" class="<?= $activeNav === 'explore' ? 'active' : '' ?>"><?= icon_svg('briefcase', 22) ?><span>Karier</span></a>
       <a href="<?= e(base_url('pages/report.php')) ?>" class="<?= $activeNav === 'report' ? 'active' : '' ?>"><?= icon_svg('file', 22) ?><span>Rapor</span></a>
-      <a href="<?= e(base_url('pages/profile.php')) ?>" class="<?= $activeNav === 'profile' ? 'active' : '' ?>"><?= icon_svg('user', 22) ?><span>Profil</span></a>
+      <button type="button" class="bottom-nav-btn<?= $sheetActive ? ' active' : '' ?>" data-sheet-open aria-controls="mobile-menu-sheet" aria-expanded="false">
+        <?= icon_svg('menu', 22) ?><span>Menu</span>
+      </button>
     <?php endif; ?>
   </nav>
 <?php endif; ?>

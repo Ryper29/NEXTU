@@ -59,30 +59,41 @@
     }
   }
 
+  function closeSheet() {
+    const sh = document.getElementById('mobile-menu-sheet');
+    const bd = document.getElementById('sheet-backdrop');
+    const btn = document.querySelector('[data-sheet-open]');
+    if (sh) {
+      sh.classList.remove('open');
+      sh.setAttribute('aria-hidden', 'true');
+    }
+    if (bd) bd.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
   document.addEventListener('click', (e) => {
-    const openDrawer = e.target.closest('[data-drawer-open]');
-    if (openDrawer) {
-      const sb = document.getElementById('app-sidebar');
-      const bd = document.getElementById('drawer-backdrop');
-      if (sb && bd) {
-        sb.classList.add('open');
-        bd.hidden = false;
-        openDrawer.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden';
+    const openSheet = e.target.closest('[data-sheet-open]');
+    if (openSheet) {
+      const sh = document.getElementById('mobile-menu-sheet');
+      const bd = document.getElementById('sheet-backdrop');
+      if (sh && bd) {
+        const isOpen = sh.classList.contains('open');
+        if (isOpen) {
+          closeSheet();
+        } else {
+          sh.classList.add('open');
+          sh.setAttribute('aria-hidden', 'false');
+          bd.hidden = false;
+          openSheet.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        }
       }
       return;
     }
 
-    if (e.target.closest('[data-drawer-close]') || e.target.id === 'drawer-backdrop') {
-      const sb = document.getElementById('app-sidebar');
-      const bd = document.getElementById('drawer-backdrop');
-      const btn = document.querySelector('[data-drawer-open]');
-      if (sb && bd) {
-        sb.classList.remove('open');
-        bd.hidden = true;
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      }
+    if (e.target.closest('[data-sheet-close]') || e.target.id === 'sheet-backdrop') {
+      closeSheet();
       return;
     }
 
@@ -158,15 +169,7 @@
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      const sb = document.getElementById('app-sidebar');
-      const bd = document.getElementById('drawer-backdrop');
-      const btn = document.querySelector('[data-drawer-open]');
-      if (sb && sb.classList.contains('open')) {
-        sb.classList.remove('open');
-        if (bd) bd.hidden = true;
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      }
+      closeSheet();
     }
   });
 

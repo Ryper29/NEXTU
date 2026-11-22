@@ -241,49 +241,15 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   Shell Aplikasi (Responsive Sidebar Desktop + Bottom Nav Mobile)
+   Shell Aplikasi (Sidebar Fixed Desktop + Bottom Nav & Sheet Menu Mobile)
    ========================================================================== */
 .app-shell {
   display: flex;
   min-height: 100vh;
 }
 
-.drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 55;
-  background: rgba(11, 20, 48, 0.55);
-}
-
-.drawer-backdrop[hidden] {
-  display: none !important;
-}
-
 .sidebar {
-  position: fixed;
-  inset: 0 auto 0 0;
-  z-index: 60;
-  width: min(84vw, 300px);
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border-right: 2px solid var(--border);
-  overflow-y: auto;
-  padding: 18px 14px;
-  gap: 14px;
-  transform: translateX(-105%);
-  transition: transform 0.22s ease;
-}
-
-.sidebar.open {
-  transform: translateX(0);
-}
-
-.sidebar-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  display: none;
 }
 
 .sidebar-nav {
@@ -359,13 +325,6 @@ button, input, select, textarea {
   padding: 0 16px;
 }
 
-.topbar-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
 .topbar-brand {
   flex-shrink: 0;
   display: inline-flex;
@@ -410,7 +369,7 @@ button, input, select, textarea {
   max-width: 740px;
 }
 
-/* Navigasi Bawah Mobile (persis tabbar NEXTU.html) */
+/* Navigasi Bawah & Bottom Sheet Menu Mobile (Pola A) */
 .bottom-nav {
   position: fixed;
   left: 0;
@@ -426,7 +385,8 @@ button, input, select, textarea {
   padding: 6px 8px env(safe-area-inset-bottom, 6px);
 }
 
-.bottom-nav a {
+.bottom-nav a,
+.bottom-nav .bottom-nav-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -439,39 +399,134 @@ button, input, select, textarea {
   text-decoration: none;
   padding: 4px 2px;
   text-align: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
-.bottom-nav a.active {
+.bottom-nav a.active,
+.bottom-nav .bottom-nav-btn.active {
   color: var(--accent);
   background: var(--sky-soft);
 }
 
-/* Desktop Sidebar */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(11, 20, 48, 0.55);
+}
+
+.sheet-backdrop[hidden] {
+  display: none !important;
+}
+
+.bottom-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: var(--surface);
+  border-top: 2px solid var(--border);
+  border-radius: 24px 24px 0 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  max-height: 82vh;
+  overflow-y: auto;
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+  box-shadow: 0 -10px 30px rgba(10, 20, 60, 0.22);
+}
+
+.bottom-sheet.open {
+  transform: translateY(0);
+}
+
+.sheet-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  margin: 0 auto 12px;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sheet-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.sheet-link:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.sheet-link.active {
+  border-color: var(--accent);
+  background: var(--sky-soft);
+  color: var(--accent);
+}
+
+.sheet-link svg {
+  flex-shrink: 0;
+}
+
+.sheet-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px solid var(--border);
+}
+
+/* Desktop Sidebar Permanen (position: fixed agar 100% menempel saat scroll) */
 @media (min-width: 960px) {
-  .drawer-backdrop,
-  .mobile-menu-btn,
-  .drawer-close {
+  .bottom-nav,
+  .sheet-backdrop,
+  .bottom-sheet {
     display: none !important;
   }
 
   .sidebar {
-    position: sticky;
-    inset: auto;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
     top: 0;
-    align-self: flex-start;
-    z-index: 20;
+    left: 0;
+    bottom: 0;
+    z-index: 25;
     width: var(--sidebar-w);
-    flex-shrink: 0;
-    height: 100vh;
-    transform: none;
-    transition: none;
+    background: var(--surface);
+    border-right: 2px solid var(--border);
+    overflow-y: auto;
+    padding: 18px 14px;
+    gap: 14px;
   }
 
-  .bottom-nav {
-    display: none;
-  }
-
-  .app-main {
+  .app-shell:not(.no-nav) .app-main {
+    margin-left: var(--sidebar-w);
     padding-bottom: 32px;
   }
 
@@ -479,8 +534,7 @@ button, input, select, textarea {
     padding: 0 28px;
   }
 
-  .topbar .mobile-only-brand,
-  .topbar-left:has(.mobile-only-brand) {
+  .topbar .mobile-only-brand {
     display: none;
   }
 
