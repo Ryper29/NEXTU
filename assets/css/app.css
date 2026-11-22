@@ -292,14 +292,13 @@ button, input, select, textarea {
 }
 .topbar-brand:hover { text-decoration: none; }
 
-.topbar-title {
+.topbar-context {
   display: none;
   flex: 1;
   min-width: 0;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.15rem;
-  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -438,7 +437,7 @@ button, input, select, textarea {
     display: none;
   }
 
-  .topbar-title {
+  .topbar-context {
     display: block;
   }
 

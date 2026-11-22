@@ -160,7 +160,13 @@ function render_header(string $title, string $activeNav = '', bool $showNav = tr
         <span>NEXTU</span>
       </a>
       <?php if ($hasNav): ?>
-        <div class="topbar-title"><?= e($title) ?></div>
+        <div class="topbar-context">
+          <?php if ($isBk): ?>
+            Area Guru BK / Peneliti<?= !empty($user['asal_sekolah']) ? ' - ' . e($user['asal_sekolah']) : '' ?>
+          <?php else: ?>
+            Next You, Better Future<?= !empty($user['jenjang_kelas']) ? ' - ' . e($user['jenjang_kelas']) : '' ?>
+          <?php endif; ?>
+        </div>
       <?php endif; ?>
       <div class="topbar-actions">
         <button type="button" class="icon-btn" data-theme-toggle aria-label="Ganti tema tampilan">

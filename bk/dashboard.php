@@ -46,7 +46,7 @@ render_header('Dashboard Guru BK', 'bk_dashboard');
   <div class="page-header" style="margin-bottom:0">
     <div>
       <h1>Dashboard Guru BK / Peneliti</h1>
-      <p class="page-subtitle">Selamat datang, <?= e($guru['nama_lengkap']) ?>. Pantau progres bimbingan karier siswa, tinjau Rapor Karier Terpadu, tanggapi konsultasi, dan lihat rekap evaluasi.</p>
+      <p class="page-subtitle">Selamat datang, <?= e(rtrim((string)$guru['nama_lengkap'], '.')) ?>. Pantau progres bimbingan karier siswa, tinjau Rapor Karier Terpadu, tanggapi konsultasi, dan lihat rekap evaluasi.</p>
     </div>
     <div class="row">
       <a href="<?= e(base_url('bk/students.php')) ?>" class="btn btn-primary btn-sm">Semua Siswa</a>
