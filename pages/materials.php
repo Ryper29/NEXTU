@@ -32,7 +32,7 @@ render_header('Ruang Materi & Landasan Teori', 'materials');
   </div>
 
   <div class="master-detail">
-    <div class="card" style="padding:12px">
+    <div class="card materi-sidebar" style="padding:12px">
       <div class="small muted" style="font-weight:600;padding:4px 8px 8px">Pilih Topik Bacaan</div>
       <div class="materi-list">
         <?php foreach ($materiList as $m): ?>

@@ -1183,6 +1183,14 @@ textarea.input {
     grid-template-columns: 280px 1fr;
     align-items: start;
   }
+
+  .materi-sidebar {
+    position: sticky;
+    top: calc(var(--topbar-h) + 18px);
+    max-height: calc(100vh - var(--topbar-h) - 36px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
 
 .materi-list {
